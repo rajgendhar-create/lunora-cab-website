@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunora Cab Indore — Owner-Driven EV, Ertiga, Innova Crysta &amp; Taxi Service</title>
+  <meta name="description" content="Lunora Cab Indore: 24x7 owner-driven cab service (No Driver · Only Owner). MG Windsor EV, Toyota Innova Crysta, Ertiga CNG & Swift Dzire. Indore to Ujjain from ₹2,800, Omkareshwar from ₹3,200, ₹11/km outstation. Call/WhatsApp 99266 66406." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true">LC</span>
+        <span>
+          <strong>LUNORA CAB</strong>
+          <small>NO DRIVER · ONLY OWNER</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#calculator">Fare Calculator</a>
+        <a href="#fleet">Real Fleet</a>
+        <a href="#packages">Packages</a>
+        <a href="#occasions">Wedding &amp; Birthday</a>
+        <a href="#reviews">Google Reviews</a>
+        <a href="#qrcodes">Scan &amp; Pay</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://wa.me/919926666406?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20a%20cab%20in%20Indore." target="_blank" rel="noopener noreferrer">
+        WhatsApp 99266 66406
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">24×7 INDORE · 5.0★ (235+ GOOGLE REVIEWS)</div>
+          <h1>Indore's Trusted <span class="gold">Owner-Driven</span> Cab Service.</h1>
+          <p class="hero-sub">
+            No rotating drivers — <strong>every ride is driven personally by the car owner.</strong>
+            Clean MG Windsor EV, Toyota Innova Crysta, Ertiga CNG (with in-car safety camera), and Swift Dzire for Indore Airport, Ujjain Mahakal Darshan, Omkareshwar, weddings &amp; family trips.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://wa.me/919926666406?text=Hi%20Lunora%20Cab%2C%20please%20share%20availability%20for%20my%20ride." target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+            <a class="btn btn-outline" href="tel:+919926666406">Call 99266 66406</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>₹2,800</strong><span>Ujjain from</span></div>
+            <div><strong>₹3,200</strong><span>Omkareshwar from</span></div>
+            <div><strong>₹11/km</strong><span>Outstation (200km+)</span></div>
+            <div><strong>5.0 ★</strong><span>235 Google Reviews</span></div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/11_owner_lunora_polo.jpg" alt="Lunora Cab owner standing beside white MG Windsor EV in Indore" class="hero-img-main" />
+          <div class="hero-float-card">
+            <strong>100% Real Owner &amp; Fleet</strong>
+            <span>Scheme No. 136, Vijay Nagar, Indore</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fare Calculator & Quick Booking -->
+    <section id="calculator" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Instant Estimate</span>
+          <h2>Fare Calculator &amp; WhatsApp Booking</h2>
+          <p>Transparent new rates with zero guesswork. Select your trip, vehicle, and send directly on WhatsApp.</p>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-grid">
+            <label>
+              Trip Type / Route
+              <select id="tripType">
+                <option value="ujjain">Indore → Ujjain (Mahakal Darshan)</option>
+                <option value="omkareshwar">Indore → Omkareshwar</option>
+                <option value="fullday">Full Day City Booking (120 km)</option>
+                <option value="hourly">Local Hourly Rental (12 km/hr)</option>
+                <option value="outstation">Outstation MP (200 km+ @ ₹11/km)</option>
+              </select>
+            </label>
+            <label>
+              Choose Vehicle
+              <select id="vehicleType">
+                <option value="dzire">Swift Dzire (Sedan · 4 Seats)</option>
+                <option value="ertiga">Maruti Ertiga CNG (7 Seater · Safety Cam)</option>
+                <option value="windsor">MG Windsor EV (Electric · MP09 Green Plate)</option>
+                <option value="innova">Toyota Innova Crysta (7 Seater · Request Quote)</option>
+              </select>
+            </label>
+            <label id="qtyWrap" class="hidden">
+              <span id="qtyLabel">Hours / Kilometres</span>
+              <input id="qtyInput" type="number" min="1" value="4" />
+            </label>
+            <label>
+              Travel Date
+              <input id="travelDate" type="date" />
+            </label>
+            <label>
+              Pickup Area (Indore)
+              <input id="pickupArea" placeholder="e.g. Indore Airport / Vijay Nagar" />
+            </label>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <span class="muted">Estimated Base Fare</span>
+              <div id="fareDisplay" class="fare-big">₹2,800</div>
+              <small id="fareNote" class="muted">Confirm toll, parking &amp; round-trip wait time on WhatsApp before booking.</small>
+            </div>
+            <div class="calc-actions">
+              <a id="bookCalcBtn" class="btn btn-primary" href="https://wa.me/919926666406" target="_blank" rel="noopener noreferrer">Lock Fare on WhatsApp</a>
+              <a class="btn btn-outline" href="tel:+919926666406">Call 99266 66406</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Fleet -->
+    <section id="fleet" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">100% Real Photos</span>
+          <h2>Our Real Indore Fleet</h2>
+          <p>No stock pictures — these are the exact clean vehicles we drive personally for every trip.</p>
+        </div>
+
+        <div class="fleet-grid">
+          <article class="car-card">
+            <img src="images/01_mg_windsor_ev_front.jpg" alt="White MG Windsor EV MP09 green plate in Indore" loading="lazy" />
+            <div class="car-body">
+              <span class="tag">Electric · MP09 Green Plate</span>
+              <h3>MG Windsor EV</h3>
+              <ul>
+                <li>Ujjain: <strong>₹3,500</strong></li>
+                <li>Omkareshwar: <strong>₹4,500</strong></li>
+                <li>Local Hourly: <strong>₹450/hr</strong> (12 km)</li>
+              </ul>
+              <a class="btn btn-primary btn-block" href="https://wa.me/919926666406?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20the%20MG%20Windsor%20EV." target="_blank" rel="noopener noreferrer">Book Windsor EV</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <img src="images/04_innova_crysta_front.jpg" alt="White Toyota Innova Crysta exterior" loading="lazy" />
+            <div class="car-body">
+              <span class="tag">Premium 7-Seater</span>
+              <h3>Toyota Innova Crysta</h3>
+              <ul>
+                <li>Plush white seat covers &amp; captain comfort</li>
+                <li>Ideal for VIP, weddings &amp; family tours</li>
+                <li>Fare: <strong>Call / WhatsApp for best quote</strong></li>
+              </ul>
+              <a class="btn btn-primary btn-block" href="https://wa.me/919926666406?text=Hi%20Lunora%20Cab%2C%20please%20share%20rates%20for%20Toyota%20Innova%20Crysta." target="_blank" rel="noopener noreferrer">Enquire Innova Crysta</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <img src="images/06_ertiga_cng_side.jpg" alt="White Maruti Suzuki Ertiga CNG with Lunora Cab decal" loading="lazy" />
+            <div class="car-body">
+              <span class="tag">7-Seater · In-Car Safety Camera</span>
+              <h3>Maruti Ertiga CNG</h3>
+              <ul>
+                <li>Ujjain: <strong>₹3,500</strong></li>
+                <li>Omkareshwar: <strong>₹4,500</strong></li>
+                <li>Local Hourly: <strong>₹450/hr</strong> (12 km)</li>
+              </ul>
+              <a class="btn btn-primary btn-block" href="https://wa.me/919926666406?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20the%20Ertiga%207-Seater." target="_blank" rel="noopener noreferrer">Book Ertiga CNG</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <img src="images/05_innova_crysta_interior.jpg" alt="Clean plush white interior seats of Lunora Cab" loading="lazy" />
+            <div class="car-body">
+              <span class="tag">Sedan · Value Option</span>
+              <h3>Swift Dzire</h3>
+              <ul>
+                <li>Ujjain: <strong>₹2,800</strong></li>
+                <li>Omkareshwar: <strong>₹3,200</strong></li>
+                <li>Local Hourly: <strong>₹400/hr</strong> (12 km) · Outstation <strong>₹11/km</strong></li>
+              </ul>
+              <a class="btn btn-primary btn-block" href="https://wa.me/919926666406?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20a%20Swift%20Dzire." target="_blank" rel="noopener noreferrer">Book Swift Dzire</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="safety-strip">
+          <img src="images/07_ertiga_safety_camera.jpg" alt="In-car safety dashboard camera inside Lunora Cab Ertiga" loading="lazy" />
+          <img src="images/08_ertiga_seats.jpg" alt="Clean 3-row Ertiga seating" loading="lazy" />
+          <img src="images/02_mg_windsor_ev_angle.jpg" alt="MG Windsor EV front side view" loading="lazy" />
+          <img src="images/03_mg_windsor_ev_side.jpg" alt="MG Windsor EV side profile with Lunora Cab branding" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Spiritual & City Tour Packages -->
+    <section id="packages" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Top Indore Routes</span>
+          <h2>Popular Spiritual &amp; Tour Packages</h2>
+        </div>
+        <div class="pkg-grid">
+          <div class="pkg-card">
+            <h3>Mahakaleshwar Bhasma Aarti Special</h3>
+            <p>Early morning doorstep pickup in Indore &amp; timely drop for Mahakal Darshan + Mahakal Lok.</p>
+            <strong>From ₹2,800 (Dzire) · ₹3,500 (Ertiga / EV)</strong>
+          </div>
+          <div class="pkg-card">
+            <h3>Indore – Omkareshwar – Maheshwar Day Trip</h3>
+            <p>Complete Narmada Jyotirlinga &amp; Ahilya Fort day tour in a clean owner-driven AC car.</p>
+            <strong>From ₹3,200 (Omkareshwar) · ₹11/km (200km+)</strong>
+          </div>
+          <div class="pkg-card">
+            <h3>2-Day Spiritual Circuit (Ujjain + Omkareshwar)</h3>
+            <p>Comfortable round-trip for families visiting both Jyotirlingas without rushing.</p>
+            <strong>Custom package via WhatsApp</strong>
+          </div>
+          <div class="pkg-card">
+            <h3>Full Day Indore City Booking</h3>
+            <p>Airport pickup, business meetings, shopping, 56 Dukan &amp; Ranjeet Hanuman Mandir.</p>
+            <strong>₹4,500 / 120 km</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Occasions (Wedding & Birthday EV) -->
+    <section id="occasions" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Special Moments in Indore</span>
+          <h2>Wedding Entry &amp; Birthday Surprise EVs</h2>
+          <p>Real celebrations booked with Lunora Cab in Indore — clean, silent, and unforgettable.</p>
+        </div>
+        <div class="occasion-grid">
+          <article class="occ-card">
+            <img src="images/09_wedding_mg_windsor_ev.jpg" alt="Flower decorated MG Windsor EV wedding car in Indore" loading="lazy" />
+            <div class="occ-body">
+              <h3>Wedding / Dulha Car (MG Windsor EV)</h3>
+              <p>Fresh flower decoration, punctual arrival, and silent electric royal entry for Indore weddings.</p>
+            </div>
+          </article>
+          <article class="occ-card">
+            <img src="images/10_birthday_ev_setup.jpg" alt="MG Windsor EV night birthday surprise setup with giant teddy bear" loading="lazy" />
+            <div class="occ-body">
+              <h3>Birthday Boot Surprise EV</h3>
+              <p>Late-night safe rides for couples &amp; families with our MP09 green-plate MG Windsor EV.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Google Reviews (Verified from Google Business Profile) -->
+    <section id="reviews" class="section section-alt">
+      <div class="container">
+        <div class="reviews-header">
+          <div>
+            <span class="eyebrow">Verified Google Business Profile</span>
+            <h2>5.0 ★ Rated by 235+ Real Riders</h2>
+            <p>Recent reviews directly from our Google Business Profile (Lunora Cab Indore).</p>
+          </div>
+          <a class="btn btn-primary" href="https://www.google.com/search?q=Lunora+Cab+Indore#lrd=0x0:0x0,1" target="_blank" rel="noopener noreferrer">
+            Read All 235 Google Reviews
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <blockquote class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“Comfort ride 😊”</p>
+            <footer><strong>Bharti Singh thakur</strong> <span>Google Review · Owner replied</span></footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“Good experience while travelling n good driver”</p>
+            <footer><strong>saikapil neelam</strong> <span>Google Review · Owner replied</span></footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“Excellent Service”</p>
+            <footer><strong>Purushotham Rao</strong> <span>Google Review · Owner replied</span></footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>5-star rating with <strong>5 real trip photos</strong> uploaded by the traveller.</p>
+            <footer><strong>syed shadab</strong> <span>Google Review · Owner replied</span></footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>5-star rating on Google Business Profile.</p>
+            <footer><strong>Susmita Todkar</strong> <span>Google Review · Owner replied</span></footer>
+          </blockquote>
+        </div>
+        <p class="muted small mt-center">
+          Note: To show live auto-syncing Google Reviews directly on your main page in production, embed a verified Google Places API / Elfsight / SociableKIT widget using your Place ID.
+        </p>
+      </div>
+    </section>
+
+    <!-- Branded QR Code Hub (UPI Payment, Google Reviews, Instagram & WhatsApp) -->
+    <section id="qrcodes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Quick Scan &amp; Connect</span>
+          <h2>Pay Advance, Review, Follow &amp; Chat on WhatsApp</h2>
+          <p>Point any phone camera to pay your ₹500 booking advance, rate us on Google, follow @lunoracab, or start a WhatsApp booking instantly.</p>
+        </div>
+
+        <div class="qr-grid">
+          <div class="qr-card qr-upi">
+            <span class="tag">₹500 Booking Advance</span>
+            <h3>Pay via UPI</h3>
+            <div class="qr-frame">
+              <img src="images/qr_upi.png?v=2" alt="UPI QR code to pay Lunora Cab ₹500 advance" />
+            </div>
+            <div class="upi-row">
+              <code id="upiIdText">9926253131@ptaxis</code>
+              <button type="button" id="copyUpiBtn" class="btn-mini">Copy</button>
+            </div>
+            <a class="btn btn-primary btn-sm btn-block" href="upi://pay?pa=9926253131@ptaxis&pn=Lunora%20Cab&am=500&cu=INR">Open UPI App (₹500)</a>
+            <small class="muted">Lunora Cab (Paytm / All UPI Apps) · Please confirm availability on WhatsApp before paying.</small>
+          </div>
+
+          <div class="qr-card qr-wa">
+            <span class="tag">Direct Owner Chat</span>
+            <h3>WhatsApp Booking</h3>
+            <div class="qr-frame">
+              <img src="images/qr_whatsapp.png" alt="WhatsApp QR code for Lunora Cab 99266 66406" />
+            </div>
+            <strong>+91 99266 66406</strong>
+            <a class="btn btn-primary btn-sm btn-block" href="https://wa.me/919926666406?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20a%20cab." target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+          </div>
+
+          <div class="qr-card qr-google">
+            <span class="tag">5.0 ★ (235+ Reviews)</span>
+            <h3>Google Reviews</h3>
+            <div class="qr-frame">
+              <img src="images/qr_google_reviews.png" alt="Google Reviews QR code for Lunora Cab Indore" />
+            </div>
+            <strong>Rate your ride on Google</strong>
+            <a class="btn btn-outline btn-sm btn-block" href="https://www.google.com/search?q=Lunora+Cab+Indore" target="_blank" rel="noopener noreferrer">Open Google Profile</a>
+          </div>
+
+          <div class="qr-card qr-ig">
+            <span class="tag">Real Fleet &amp; Offers</span>
+            <h3>Instagram @lunoracab</h3>
+            <div class="qr-frame">
+              <img src="images/qr_instagram.png" alt="Instagram QR code for @lunoracab" />
+            </div>
+            <strong>Follow for Indore deals</strong>
+            <a class="btn btn-outline btn-sm btn-block" href="https://www.instagram.com/lunoracab/" target="_blank" rel="noopener noreferrer">Follow @lunoracab</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Location -->
+    <section id="contact" class="section section-alt">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <span class="eyebrow">24×7 Booking Desk</span>
+          <h2>Ready When You Are.</h2>
+          <p>Direct booking with the car owner — zero middlemen, zero hidden charges.</p>
+          <div class="contact-list">
+            <a class="contact-item" href="tel:+919926666406">
+              <strong>Call Now</strong>
+              <span>+91 99266 66406</span>
+            </a>
+            <a class="contact-item" href="https://wa.me/919926666406?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20a%20ride." target="_blank" rel="noopener noreferrer">
+              <strong>WhatsApp Booking</strong>
+              <span>+91 99266 66406</span>
+            </a>
+            <a class="contact-item" href="https://www.instagram.com/lunoracab/" target="_blank" rel="noopener noreferrer">
+              <strong>Instagram</strong>
+              <span>@lunoracab</span>
+            </a>
+            <div class="contact-item">
+              <strong>Address</strong>
+              <span>1097, 1st floor, sector-A-1, scheme no. 136, Vijay Nagar, Indore, Madhya Pradesh 452010</span>
+            </div>
+          </div>
+          <img src="images/12_lunora_logo_card.jpg" alt="Lunora Cab official logo card" class="logo-card-img" loading="lazy" />
+        </div>
+        <div class="map-wrap">
+          <iframe
+            title="Lunora Cab Indore location on Google Maps"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Scheme%20No%20136%20Vijay%20Nagar%20Indore&t=&z=14&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+          <a class="btn btn-outline btn-sm map-btn" href="https://www.google.com/maps/search/?api=1&query=1097+Sector+A1+Scheme+No+136+Vijay+Nagar+Indore+452010" target="_blank" rel="noopener noreferrer">
+            Open Directions in Google Maps →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Lunora Cab Indore · No Driver · Only Owner</span>
+      <span>Booking &amp; WhatsApp: <a href="tel:+919926666406">99266 66406</a></span>
+    </div>
+  </footer>
+
+  <!-- Lunora Smart Booking Assistant Widget -->
+  <button id="aiChatToggle" class="ai-fab" type="button" aria-expanded="false" aria-controls="aiChatPanel" aria-label="Open Lunora Cab Booking Assistant">
+    Ask Lunora AI
+  </button>
+
+  <aside id="aiChatPanel" class="ai-panel hidden" aria-label="Lunora Cab Assistant">
+    <div class="ai-head">
+      <div>
+        <strong>Lunora Cab Assistant</strong>
+        <small>Instant rates, routes &amp; booking help</small>
+      </div>
+      <button id="aiChatClose" type="button" class="ai-close" aria-label="Close assistant">×</button>
+    </div>
+    <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+    <div class="ai-chips">
+      <button type="button" class="ai-chip" data-q="Ujjain rate kya hai?">Ujjain Rates</button>
+      <button type="button" class="ai-chip" data-q="Omkareshwar rate?">Omkareshwar</button>
+      <button type="button" class="ai-chip" data-q="Wedding EV & Innova Crysta?">Wedding / Innova</button>
+      <button type="button" class="ai-chip" data-q="Address and UPI advance?">Address &amp; UPI</button>
+    </div>
+    <form id="aiForm" class="ai-form">
+      <input id="aiInput" type="text" placeholder="Ask in Hindi or English…" autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </aside>
+
+  <a class="floating-wa" href="https://wa.me/919926666406?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20a%20cab." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp 99266 66406">
+    WhatsApp 99266 66406
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>
