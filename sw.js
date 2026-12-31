@@ -1,17 +1,17 @@
-const CACHE_NAME = "lunora-cab-v5";
+const CACHE_NAME = "lunora-cab-v6";
 const PRECACHE_URLS = [
   "/",
   "/index.html",
   "/attach-car.html",
   "/styles.css?v=4",
-  "/app.js?v=7",
+  "/app.js?v=8",
   "/manifest.webmanifest",
   "/images/icon-192.png",
   "/images/icon-512.png",
   "/images/apple-touch-icon.png",
   "/images/12_lunora_logo_card.jpg?v=2",
   "/images/qr_upi.png?v=2",
-  "/images/qr_whatsapp.png",
+  "/images/qr_whatsapp.png?v=2",
   "/images/qr_google_reviews.png",
   "/images/qr_instagram.png",
 ];
