@@ -179,4 +179,68 @@ document.addEventListener("DOMContentLoaded", () => {
       input.value = "";
     });
   }
+
+  // PWA Service Worker & Install App flow (Android Chrome 1-tap + iPhone Safari guide)
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+
+  const installBtn = document.getElementById("installAppBtn");
+  const installModal = document.getElementById("installModal");
+  const installClose = document.getElementById("installModalClose");
+  const installOk = document.getElementById("installModalOk");
+  let deferredPrompt = null;
+
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  if (installBtn && isStandalone) {
+    installBtn.textContent = "App Installed";
+    installBtn.classList.add("installed");
+    installBtn.disabled = true;
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn && !isStandalone) {
+      installBtn.textContent = "Install App";
+    }
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    if (installBtn) {
+      installBtn.textContent = "App Installed";
+      installBtn.classList.add("installed");
+      installBtn.disabled = true;
+    }
+  });
+
+  const closeInstallModal = () => installModal && installModal.classList.add("hidden");
+  if (installClose) installClose.addEventListener("click", closeInstallModal);
+  if (installOk) installOk.addEventListener("click", closeInstallModal);
+  if (installModal) {
+    installModal.addEventListener("click", (e) => {
+      if (e.target === installModal) closeInstallModal();
+    });
+  }
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (isStandalone) return;
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        try {
+          await deferredPrompt.userChoice;
+        } catch {}
+        deferredPrompt = null;
+      } else if (installModal) {
+        installModal.classList.remove("hidden");
+      }
+    });
+  }
 });
