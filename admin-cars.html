@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Attached Cars Dashboard — Lunora Cab Owner Portal</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="admin.css?v=1" />
+</head>
+<body class="admin-body">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="admin.html" class="brand">
+        <img src="images/12_lunora_logo_card.jpg?v=2" alt="Lunora Cab logo" class="brand-logo-img" width="78" height="44" />
+        <span>
+          <strong>OWNER PORTAL</strong>
+          <small>PRIVATE · ATTACHED CARS</small>
+        </span>
+      </a>
+      <nav class="admin-nav" aria-label="Owner dashboards">
+        <a href="admin.html">1. Overview</a>
+        <a href="admin-bookings.html">2. Bookings</a>
+        <a href="admin-cars.html" class="active">3. Attached Cars</a>
+        <a href="index.html">Public Site ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <div class="section-head">
+      <span class="eyebrow">Dashboard 3 of 3 · Private Owner View</span>
+      <h2>Attached Cars &amp; Drivers Dashboard</h2>
+      <p>Gaadi attach karne waale sabhi owners ke naam, number, car details aur private Google Drive photos sirf yahan owners ko dikhte hain.</p>
+    </div>
+
+    <div id="lockBanner" class="lock-banner"></div>
+
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input id="searchInput" type="search" placeholder="Search driver, phone, MP09…" />
+        <select id="statusFilter">
+          <option value="">All Status</option>
+          <option value="Pending">Pending</option>
+          <option value="Approved">Approved</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+      <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm">Export CSV</button>
+    </div>
+
+    <div id="carsContainer">
+      <div class="empty-state">Owner login karke attached cars &amp; photos dekhein, ya upar <strong>Preview Demo Data</strong> dabayein.</div>
+    </div>
+  </main>
+
+  <script src="admin.js?v=1"></script>
+  <script>
+    let allCars = [];
+    let isDemo = false;
+
+    function badgeClass(s) {
+      const k = String(s || "Pending").toLowerCase();
+      if (k === "approved") return "status-approved";
+      if (k === "rejected") return "status-rejected";
+      return "status-pending";
+    }
+
+    function filteredCars() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const st = document.getElementById("statusFilter").value.toLowerCase();
+      return allCars.filter((r) => {
+        if (st && String(r.status || "Pending").toLowerCase() !== st) return false;
+        if (!q) return true;
+        return [r.name, r.phone, r.model, r.carNumber, r.fuel, r.city, r.notes]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      });
+    }
+
+    function photoHtml(url, label) {
+      if (!url) return "";
+      if (isDemo && url.startsWith("images/")) {
+        return `<img src="${esc(url)}" alt="${esc(label)}" title="${esc(label)}" />`;
+      }
+      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">🔒 Open ${esc(label)}</a>`;
+    }
+
+    function renderCars() {
+      const rows = filteredCars();
+      const wrap = document.getElementById("carsContainer");
+      if (!rows.length) {
+        wrap.innerHTML = `<div class="empty-state">${allCars.length ? "Is filter ke liye koi gaadi nahi mili." : "Abhi koi attached car records load nahi hue hain."}</div>`;
+        return;
+      }
+
+      wrap.innerHTML = `<div class="cars-grid">${rows
+        .map((r, idx) => {
+          const st = r.status || "Pending";
+          return `
+            <article class="partner-card">
+              <div class="partner-top">
+                <div>
+                  <h3>${esc(r.model)} · ${esc(r.carNumber)}</h3>
+                  <span class="muted small">${esc(r.name)} · ${esc(r.phone)}</span>
+                </div>
+                <span class="status-pill ${badgeClass(st)}">${esc(st)}</span>
+              </div>
+              <div class="partner-meta">
+                <div>Fuel: <strong>${esc(r.fuel)}</strong></div>
+                <div>City: <strong>${esc(r.city || "Indore")}</strong></div>
+                <div>Availability: <strong>${esc(r.availability)}</strong></div>
+                <div>Added: <strong>${formatDate(r.timestamp)}</strong></div>
+              </div>
+              <div class="muted small">${esc(r.notes || "No extra notes.")}</div>
+              <div class="partner-photos">
+                ${photoHtml(r.ownerPhotoUrl, "Owner Photo")}
+                ${photoHtml(r.carPhotoUrl, "Car Photo")}
+              </div>
+              <div class="row-actions">
+                <select class="status-select" data-row="${esc(r.rowIndex || "")}" data-idx="${idx}">
+                  ${["Pending", "Approved", "Rejected"]
+                    .map((opt) => `<option value="${opt}" ${opt === st ? "selected" : ""}>${opt}</option>`)
+                    .join("")}
+                </select>
+                <a href="tel:${safeTel(r.phone)}">Call</a>
+                <a href="${safeWa(r.phone, `Namaste ${r.name}, Lunora Cab Partner Fleet (${r.model} - ${r.carNumber}) ke baare mein baat kar rahe hain.`)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </div>
+            </article>
+          `;
+        })
+        .join("")}</div>`;
+
+      wrap.querySelectorAll(".status-select").forEach((sel) => {
+        sel.addEventListener("change", async () => {
+          const rowIndex = Number(sel.dataset.row);
+          const item = rows[Number(sel.dataset.idx)];
+          const next = sel.value;
+          try {
+            if (!isDemo && rowIndex >= 2) {
+              await updateOwnerStatus("cars", rowIndex, next);
+            }
+            item.status = next;
+            renderCars();
+          } catch (err) {
+            alert("Update failed: " + err.message);
+          }
+        });
+      });
+    }
+
+    async function loadCars() {
+      try {
+        const res = await fetchOwnerRecords("cars");
+        if (res.unconfigured) return;
+        allCars = res.records;
+        isDemo = res.demo;
+        renderCars();
+      } catch (err) {
+        document.getElementById("carsContainer").innerHTML =
+          `<div class="empty-state" style="border-color:#ff6b6b;color:#ffb3b3;">Error: ${esc(err.message)}</div>`;
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderCars);
+    document.getElementById("statusFilter").addEventListener("change", renderCars);
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = filteredCars();
+      if (!rows.length) return alert("Export ke liye koi record nahi hai.");
+      exportCsv(
+        "lunora-attached-cars.csv",
+        ["Timestamp", "Name", "Phone", "Car Model", "Vehicle No", "Fuel", "Availability", "City", "Notes", "Owner Photo URL", "Car Photo URL", "Status"],
+        rows.map((r) => [r.timestamp, r.name, r.phone, r.model, r.carNumber, r.fuel, r.availability, r.city, r.notes, r.ownerPhotoUrl, r.carPhotoUrl, r.status])
+      );
+    });
+
+    renderLockBanner("lockBanner", loadCars);
+    loadCars();
+  </script>
+</body>
+</html>
