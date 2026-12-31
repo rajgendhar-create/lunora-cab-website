@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lunora Cab Indore — Owner-Driven EV, Ertiga, Innova Crysta &amp; Taxi Service</title>
   <meta name="description" content="Lunora Cab Indore: 24x7 owner-driven cab service (No Driver · Only Owner). MG Windsor EV, Toyota Innova Crysta, Ertiga CNG & Swift Dzire. Indore to Ujjain from ₹3,200, Omkareshwar from ₹3,200, Full Day from ₹3,500 (250 km), extra ₹12/km, ₹11/km outstation. Call/WhatsApp 99266 66406." />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <meta name="theme-color" content="#071410" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lunora Cab" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="navbar">
@@ -46,6 +54,7 @@
           <div class="hero-cta">
             <a class="btn btn-primary" href="https://wa.me/919926666406?text=Hi%20Lunora%20Cab%2C%20please%20share%20availability%20for%20my%20ride." target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
             <a class="btn btn-outline" href="tel:+919926666406">Call 99266 66406</a>
+            <button id="installAppBtn" type="button" class="btn btn-app">Install App</button>
           </div>
           <div class="hero-stats">
             <div><strong>₹3,200</strong><span>Ujjain from</span></div>
@@ -453,6 +462,34 @@
     WhatsApp 99266 66406
   </a>
 
-  <script src="app.js?v=3"></script>
+  <!-- Mobile App Bottom Navigation Bar (shown on phone widths) -->
+  <nav class="mobile-app-bar" aria-label="Mobile app navigation">
+    <a href="#top"><span class="m-icon" aria-hidden="true">🏠</span><span>Home</span></a>
+    <a href="#calculator"><span class="m-icon" aria-hidden="true">🧮</span><span>Fare</span></a>
+    <a href="#fleet"><span class="m-icon" aria-hidden="true">🚗</span><span>Fleet</span></a>
+    <a href="#qrcodes"><span class="m-icon" aria-hidden="true">₹</span><span>Pay QR</span></a>
+    <a href="tel:+919926666406"><span class="m-icon" aria-hidden="true">📞</span><span>Call</span></a>
+  </nav>
+
+  <!-- Install App Guide Modal (for iPhone / manual install) -->
+  <div id="installModal" class="install-modal hidden" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="install-modal-card">
+      <div class="install-modal-head">
+        <img src="images/icon-192.png" alt="Lunora Cab App Icon" width="48" height="48" />
+        <div>
+          <strong id="installModalTitle">Install Lunora Cab App</strong>
+          <small class="muted">Home screen icon · Fast &amp; offline ready</small>
+        </div>
+        <button id="installModalClose" type="button" class="ai-close" aria-label="Close install guide">×</button>
+      </div>
+      <div id="installGuideBody" class="install-guide-body">
+        <p><strong>Android (Chrome):</strong> Tap the browser menu (<strong>⋮</strong>) → <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+        <p><strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon (square with arrow ↑) → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</p>
+      </div>
+      <button id="installModalOk" type="button" class="btn btn-primary btn-block btn-sm">Got it</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=4"></script>
 </body>
 </html>
