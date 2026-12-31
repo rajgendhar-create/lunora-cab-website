@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="navbar">
@@ -26,11 +26,11 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#calculator">Fare Calculator</a>
-        <a href="#fleet">Real Fleet</a>
+        <a href="#calculator">Fare</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#forms">Book / Attach Car</a>
         <a href="#packages">Packages</a>
-        <a href="#occasions">Wedding &amp; Birthday</a>
-        <a href="#reviews">Google Reviews</a>
+        <a href="#reviews">Reviews</a>
         <a href="#qrcodes">Scan &amp; Pay</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -53,7 +53,7 @@
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="https://wa.me/919926666406?text=Hi%20Lunora%20Cab%2C%20please%20share%20availability%20for%20my%20ride." target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
-            <a class="btn btn-outline" href="tel:+919926666406">Call 99266 66406</a>
+            <a class="btn btn-outline" href="#forms">Attach Your Car</a>
             <button id="installAppBtn" type="button" class="btn btn-app">Install App</button>
           </div>
           <div class="hero-stats">
@@ -152,7 +152,7 @@
 
         <div class="fleet-grid">
           <article class="car-card">
-            <img src="images/01_mg_windsor_ev_front.jpg" alt="White MG Windsor EV MP09 green plate in Indore" loading="lazy" />
+            <img src="images/02_mg_windsor_ev_angle.jpg" alt="White MG Windsor EV MP09 green plate with Lunora Cab branding in Indore" loading="lazy" />
             <div class="car-body">
               <span class="tag">Electric · MP09 Green Plate</span>
               <h3>MG Windsor EV</h3>
@@ -167,7 +167,7 @@
           </article>
 
           <article class="car-card">
-            <img src="images/04_innova_crysta_front.jpg" alt="White Toyota Innova Crysta exterior" loading="lazy" />
+            <img src="images/04_innova_crysta_front.jpg" alt="White Toyota Innova Crysta exterior" class="img-pos-low" loading="lazy" />
             <div class="car-body">
               <span class="tag">Premium 7-Seater</span>
               <h3>Toyota Innova Crysta</h3>
@@ -196,7 +196,11 @@
           </article>
 
           <article class="car-card">
-            <img src="images/05_innova_crysta_interior.jpg" alt="Clean plush white interior seats of Lunora Cab" loading="lazy" />
+            <div class="car-placeholder" role="img" aria-label="Swift Dzire photo available on WhatsApp">
+              <span class="car-placeholder-badge">SEDAN · 4 SEATS</span>
+              <strong>Swift Dzire</strong>
+              <small>Live car photo shared on WhatsApp</small>
+            </div>
             <div class="car-body">
               <span class="tag">Sedan · Value Option</span>
               <h3>Swift Dzire</h3>
@@ -214,7 +218,7 @@
         <div class="safety-strip">
           <img src="images/07_ertiga_safety_camera.jpg" alt="In-car safety dashboard camera inside Lunora Cab Ertiga" loading="lazy" />
           <img src="images/08_ertiga_seats.jpg" alt="Clean 3-row Ertiga seating" loading="lazy" />
-          <img src="images/02_mg_windsor_ev_angle.jpg" alt="MG Windsor EV front side view" loading="lazy" />
+          <img src="images/05_innova_crysta_interior.jpg" alt="Clean plush white interior seats of Toyota Innova Crysta" loading="lazy" />
           <img src="images/03_mg_windsor_ev_side.jpg" alt="MG Windsor EV side profile with Lunora Cab branding" loading="lazy" />
         </div>
       </div>
@@ -269,7 +273,7 @@
             </div>
           </article>
           <article class="occ-card">
-            <img src="images/10_birthday_ev_setup.jpg" alt="MG Windsor EV night birthday surprise setup with giant teddy bear" loading="lazy" />
+            <img src="images/10_birthday_ev_setup.jpg" alt="MG Windsor EV night birthday surprise setup with giant teddy bear" class="img-pos-birthday" loading="lazy" />
             <div class="occ-body">
               <h3>Birthday Boot Surprise EV</h3>
               <p>Late-night safe rides for couples &amp; families with our MP09 green-plate MG Windsor EV.</p>
@@ -288,7 +292,7 @@
             <h2>5.0 ★ Rated by 235+ Real Riders</h2>
             <p>Recent reviews directly from our Google Business Profile (Lunora Cab Indore).</p>
           </div>
-          <a class="btn btn-primary" href="https://www.google.com/search?q=Lunora+Cab+Indore#lrd=0x0:0x0,1" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary" href="https://www.google.com/search?q=Lunora+Cab+Indore" target="_blank" rel="noopener noreferrer">
             Read All 235 Google Reviews
           </a>
         </div>
@@ -320,9 +324,6 @@
             <footer><strong>Susmita Todkar</strong> <span>Google Review · Owner replied</span></footer>
           </blockquote>
         </div>
-        <p class="muted small mt-center">
-          Note: To show live auto-syncing Google Reviews directly on your main page in production, embed a verified Google Places API / Elfsight / SociableKIT widget using your Place ID.
-        </p>
       </div>
     </section>
 
@@ -378,6 +379,125 @@
             </div>
             <strong>Follow for Indore deals</strong>
             <a class="btn btn-outline btn-sm btn-block" href="https://www.instagram.com/lunoracab/" target="_blank" rel="noopener noreferrer">Follow @lunoracab</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Booking & Attach Car Forms -->
+    <section id="forms" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Quick Online Forms</span>
+          <h2>Customer Enquiry &amp; Attach Your Car</h2>
+          <p>Submit your details in seconds — both forms open straight on owner WhatsApp (<strong>99266 66406</strong>) for instant confirmation.</p>
+        </div>
+
+        <div class="forms-grid">
+          <!-- Customer Enquiry / Booking Form -->
+          <div class="form-card" id="customer-form">
+            <span class="tag">For Customers · Booking / Enquiry</span>
+            <h3>Customer Booking Form</h3>
+            <p class="muted small">Fill your trip details to get instant availability &amp; final fare confirmation.</p>
+            <form id="customerForm" class="stack-form">
+              <div class="form-row-2">
+                <label>
+                  Full Name *
+                  <input id="custName" type="text" required placeholder="e.g. Amit Sharma" />
+                </label>
+                <label>
+                  Mobile Number *
+                  <input id="custPhone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit number" />
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label>
+                  Pickup Area *
+                  <input id="custPickup" type="text" required placeholder="e.g. Vijay Nagar / Airport" />
+                </label>
+                <label>
+                  Drop / Destination *
+                  <input id="custDrop" type="text" required placeholder="e.g. Ujjain / Omkareshwar" />
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label>
+                  Preferred Vehicle
+                  <select id="custVehicle">
+                    <option value="Swift Dzire (Sedan)">Swift Dzire (Sedan)</option>
+                    <option value="Maruti Ertiga CNG (7-Seater)">Maruti Ertiga CNG (7-Seater)</option>
+                    <option value="MG Windsor EV (Electric)">MG Windsor EV (Electric)</option>
+                    <option value="Toyota Innova Crysta (7-Seater)">Toyota Innova Crysta (7-Seater)</option>
+                    <option value="Any Available Cab">Any Available Cab</option>
+                  </select>
+                </label>
+                <label>
+                  Travel Date &amp; Time
+                  <input id="custDateTime" type="datetime-local" />
+                </label>
+              </div>
+              <label>
+                Trip Notes (Passengers / Luggage / Return)
+                <textarea id="custNotes" rows="2" placeholder="Optional: Bhasma Aarti pickup, round-trip, wedding decor, etc."></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary btn-block">Send Customer Enquiry on WhatsApp</button>
+              <p id="custFormMsg" class="form-status hidden" role="status"></p>
+            </form>
+          </div>
+
+          <!-- Attach Your Car Form -->
+          <div class="form-card form-card-gold" id="attach-car">
+            <span class="tag tag-gold">For Car Owners · Partner Fleet</span>
+            <h3>Attach Your Car With Lunora Cab</h3>
+            <p class="muted small">Own a clean commercial cab (EV / Sedan / SUV) in Indore? Share your details to join our network.</p>
+            <form id="attachCarForm" class="stack-form">
+              <div class="form-row-2">
+                <label>
+                  Owner / Driver Name *
+                  <input id="ownerName" type="text" required placeholder="e.g. Rajesh Verma" />
+                </label>
+                <label>
+                  Mobile Number *
+                  <input id="ownerPhone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit number" />
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label>
+                  Car Model &amp; Year *
+                  <input id="carModel" type="text" required placeholder="e.g. Ertiga CNG 2024" />
+                </label>
+                <label>
+                  Fuel Type
+                  <select id="carFuel">
+                    <option value="EV / Electric">EV / Electric</option>
+                    <option value="CNG">CNG</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Petrol">Petrol</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label>
+                  Vehicle Number *
+                  <input id="carNumber" type="text" required placeholder="e.g. MP09 AB 1234" />
+                </label>
+                <label>
+                  Availability
+                  <select id="carAvail">
+                    <option value="Full Time">Full Time</option>
+                    <option value="Part Time / Weekends">Part Time / Weekends</option>
+                    <option value="Wedding & Events Only">Wedding &amp; Events Only</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                City / Permit &amp; Notes
+                <textarea id="carNotes" rows="2" placeholder="e.g. Indore · Commercial Yellow/Green plate, AC, clean seats"></textarea>
+              </label>
+              <button type="submit" class="btn btn-gold btn-block">Submit Car Attach Request on WhatsApp</button>
+              <small class="muted">WhatsApp खुलने के बाद उसी चैट में <strong>RC, DL, Insurance और गाड़ी की 2–3 फ़ोटो</strong> भेज दें।</small>
+              <p id="carFormMsg" class="form-status hidden" role="status"></p>
+            </form>
           </div>
         </div>
       </div>
@@ -490,6 +610,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
