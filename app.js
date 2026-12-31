@@ -1,5 +1,6 @@
 const WHATSAPP_NUMBER = "919926666406";
-const OWNER_GMAIL_ENDPOINT = "https://formsubmit.co/ajax/lunoracabservice@gmail.com";
+const OWNER_EMAIL = "rajindore33@gmail.com";
+const OWNER_GMAIL_ENDPOINT = "https://formsubmit.co/ajax/rajindore33@gmail.com";
 
 const RATES = {
   ujjain: { dzire: 3200, ertiga: 3800, windsor: 3800, innova: null },
@@ -327,11 +328,12 @@ document.addEventListener("DOMContentLoaded", () => {
         `• Date & Time: ${dt}\n` +
         `• Notes: ${notes}`;
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const mailUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent("New Customer Booking — Lunora Cab")}&body=${encodeURIComponent(msg)}`;
       const btn = custForm.querySelector('button[type="submit"]');
       const statusEl = document.getElementById("custFormMsg");
       if (btn) btn.disabled = true;
 
-      let gmailNote = "Gmail पर सेव नहीं हो पाया";
+      let gmailNote = "Gmail ऑटो-सेंड पूरा नहीं हो पाया — नीचे Gmail या WhatsApp बटन दबाएँ";
       try {
         const gRes = await sendToOwnerGmail("New Customer Booking — Lunora Cab", {
           "Form Type": "Customer Booking Enquiry",
@@ -344,19 +346,19 @@ document.addEventListener("DOMContentLoaded", () => {
           Notes: notes,
         });
         if (gRes.ok) {
-          gmailNote = "✅ Gmail पर सेव हो गया!";
+          gmailNote = `✅ ${OWNER_EMAIL} पर सेव हो गया!`;
         } else if (/activat/i.test(gRes.message)) {
-          gmailNote = "⚠️ Gmail एक्टिवेशन बाकी है — Owner के Gmail में 'Activate Form' क्लिक करें";
+          gmailNote = `⚠️ ${OWNER_EMAIL} में 'Activate Form' क्लिक बाकी है — नीचे Gmail या WhatsApp दबाएँ`;
         }
       } catch {
-        gmailNote = "⚠️ Gmail कनेक्शन में दिक्कत — WhatsApp पर भेजें";
+        gmailNote = `⚠️ ऑटो-मेल नहीं पहुँचा — नीचे Gmail या WhatsApp बटन से तुरंत भेजें`;
       }
 
       if (btn) btn.disabled = false;
       window.open(waUrl, "_blank", "noopener,noreferrer");
       setFormStatus(
         statusEl,
-        `${gmailNote}<br/><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:underline;">📲 WhatsApp पर भी भेजें (99266 66406) →</a>`
+        `${gmailNote}<br/><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:underline;">📲 WhatsApp (99266 66406) →</a> &nbsp;|&nbsp; <a href="${mailUrl}" style="color:var(--accent);font-weight:800;text-decoration:underline;">✉️ Gmail (${OWNER_EMAIL}) →</a>`
       );
     });
   }
@@ -385,11 +387,12 @@ document.addEventListener("DOMContentLoaded", () => {
         `• Notes: ${notes}\n\n` +
         `(Attaching RC, DL, Insurance & car photos next)`;
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const mailUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(`New Car Attach: ${model} (${regNo}) — Lunora Cab`)}&body=${encodeURIComponent(msg)}`;
       const btn = carForm.querySelector('button[type="submit"]');
       const statusEl = document.getElementById("carFormMsg");
       if (btn) btn.disabled = true;
 
-      let gmailNote = "Gmail पर सेव नहीं हो पाया";
+      let gmailNote = "Gmail ऑटो-सेंड पूरा नहीं हो पाया — नीचे Gmail या WhatsApp बटन दबाएँ";
       try {
         const gRes = await sendToOwnerGmail("New Car Attach Request — Lunora Cab", {
           "Form Type": "Car Attach Request",
@@ -402,19 +405,19 @@ document.addEventListener("DOMContentLoaded", () => {
           Notes: notes,
         });
         if (gRes.ok) {
-          gmailNote = "✅ Gmail पर सेव हो गया!";
+          gmailNote = `✅ ${OWNER_EMAIL} पर सेव हो गया!`;
         } else if (/activat/i.test(gRes.message)) {
-          gmailNote = "⚠️ Gmail एक्टिवेशन बाकी है — Owner के Gmail में 'Activate Form' क्लिक करें";
+          gmailNote = `⚠️ ${OWNER_EMAIL} में 'Activate Form' क्लिक बाकी है — नीचे Gmail या WhatsApp दबाएँ`;
         }
       } catch {
-        gmailNote = "⚠️ Gmail कनेक्शन में दिक्कत — WhatsApp पर भेजें";
+        gmailNote = `⚠️ ऑटो-मेल नहीं पहुँचा — नीचे Gmail या WhatsApp बटन से तुरंत भेजें`;
       }
 
       if (btn) btn.disabled = false;
       window.open(waUrl, "_blank", "noopener,noreferrer");
       setFormStatus(
         statusEl,
-        `${gmailNote}<br/><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:underline;">📲 WhatsApp पर फ़ोटो व डिटेल भेजें (99266 66406) →</a>`
+        `${gmailNote}<br/><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:underline;">📲 WhatsApp (99266 66406) →</a> &nbsp;|&nbsp; <a href="${mailUrl}" style="color:var(--accent);font-weight:800;text-decoration:underline;">✉️ Gmail (${OWNER_EMAIL}) →</a>`
       );
     });
   }
