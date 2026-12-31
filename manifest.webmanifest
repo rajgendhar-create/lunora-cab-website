@@ -42,7 +42,7 @@
       "name": "Pay UPI Advance",
       "short_name": "Pay QR",
       "description": "Scan UPI QR to pay booking advance",
-      "url": "/contact.html",
+      "url": "/payment.html",
       "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
     }
   ]
