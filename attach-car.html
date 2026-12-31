@@ -182,7 +182,8 @@
   </footer>
 
   <script>
-    const OWNER_GMAIL_ENDPOINT = "https://formsubmit.co/ajax/lunoracabservice@gmail.com";
+    const OWNER_EMAIL = "rajindore33@gmail.com";
+    const OWNER_GMAIL_ENDPOINT = "https://formsubmit.co/ajax/rajindore33@gmail.com";
     const WHATSAPP_NUMBER = "919926666406";
     const photoBlobs = { owner: null, car: null };
 
@@ -268,6 +269,7 @@
         `• Notes: ${notes}\n\n` +
         `(Owner & Car photo attached in Gmail / sending here too)`;
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const mailUrl = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(`New Car Attach: ${model} (${carNumber}) — Lunora Cab`)}&body=${encodeURIComponent(msg)}`;
 
       const btn = document.getElementById("dSubmitBtn");
       btn.disabled = true;
@@ -312,7 +314,7 @@
       btn.disabled = false;
       window.open(waUrl, "_blank", "noopener,noreferrer");
       showStatus(
-        `${gmailMsg}<br/><a class="wa-cta-inline" href="${waUrl}" target="_blank" rel="noopener noreferrer">📲 WhatsApp पर भी भेजें (99266 66406) →</a>`
+        `${gmailMsg}<br/><a class="wa-cta-inline" href="${waUrl}" target="_blank" rel="noopener noreferrer">📲 WhatsApp (99266 66406) →</a> <a class="wa-cta-inline" style="background:var(--gold);color:#161103;margin-left:0.35rem;" href="${mailUrl}">✉️ Gmail भेजें →</a>`
       );
     });
   </script>
