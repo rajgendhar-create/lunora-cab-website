@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
   <style>
     .attach-wrap { max-width: 720px; margin: 0 auto; }
     .upload-box {
@@ -75,7 +75,17 @@
           <small>PARTNER REGISTRATION</small>
         </span>
       </a>
-      <a class="btn btn-outline btn-sm" href="index.html">← Back to Home</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="fare.html">Fare</a>
+        <a href="fleet.html">Fleet</a>
+        <a href="packages.html">Packages</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="book.html">Book</a>
+        <a href="attach-car.html" class="active">Attach Car</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://wa.me/919926666309" target="_blank" rel="noopener noreferrer">WhatsApp 99266 66309</a>
     </div>
   </header>
 
@@ -356,5 +366,12 @@
       );
     });
   </script>
+  <nav class="mobile-app-bar" aria-label="Mobile app navigation">
+    <a href="index.html"><span class="m-icon" aria-hidden="true">🏠</span><span>Home</span></a>
+    <a href="fare.html"><span class="m-icon" aria-hidden="true">🧮</span><span>Fare</span></a>
+    <a href="fleet.html"><span class="m-icon" aria-hidden="true">🚗</span><span>Fleet</span></a>
+    <a href="book.html"><span class="m-icon" aria-hidden="true">📝</span><span>Book</span></a>
+    <a href="contact.html"><span class="m-icon" aria-hidden="true">₹</span><span>Pay/Contact</span></a>
+  </nav>
 </body>
 </html>
