@@ -1,10 +1,16 @@
-const CACHE_NAME = "lunora-cab-v6";
+const CACHE_NAME = "lunora-cab-v7";
 const PRECACHE_URLS = [
   "/",
   "/index.html",
+  "/fare.html",
+  "/fleet.html",
+  "/packages.html",
+  "/reviews.html",
+  "/book.html",
   "/attach-car.html",
-  "/styles.css?v=4",
-  "/app.js?v=8",
+  "/contact.html",
+  "/styles.css?v=5",
+  "/app.js?v=9",
   "/manifest.webmanifest",
   "/images/icon-192.png",
   "/images/icon-512.png",
@@ -46,7 +52,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML so rate updates appear immediately when online
   if (req.mode === "navigate" || req.headers.get("accept")?.includes("text/html")) {
     event.respondWith(
       fetch(req)
@@ -60,7 +65,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first with background refresh for CSS, JS, images & manifest
   event.respondWith(
     caches.match(req).then((cached) => {
       const fetchPromise = fetch(req)
