@@ -44,7 +44,9 @@ function normalizeQtyForTrip(trip, qtyInput) {
 }
 
 function updateFare() {
-  const trip = document.getElementById("tripType").value;
+  const tripNode = document.getElementById("tripType");
+  if (!tripNode) return;
+  const trip = tripNode.value;
   const vehicle = document.getElementById("vehicleType").value;
   const qtyWrap = document.getElementById("qtyWrap");
   const qtyLabel = document.getElementById("qtyLabel");
@@ -112,11 +114,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (tripEl && qtyEl) {
     tripEl.addEventListener("change", () => {
       normalizeQtyForTrip(tripEl.value, qtyEl);
-      updateFare();
+      if (tripEl) updateFare();
     });
     qtyEl.addEventListener("blur", () => {
       normalizeQtyForTrip(tripEl.value, qtyEl);
-      updateFare();
+      if (tripEl) updateFare();
     });
   }
   ["tripType", "vehicleType", "qtyInput", "travelDate", "pickupArea"].forEach((id) => {
@@ -126,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
       el.addEventListener("change", updateFare);
     }
   });
-  updateFare();
+  if (tripEl) updateFare();
 
   const copyBtn = document.getElementById("copyUpiBtn");
   if (copyBtn) {
