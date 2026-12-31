@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-bookings.html
+Disallow: /admin-cars.html
+
+Sitemap: https://lunoracab.com/sitemap.xml
