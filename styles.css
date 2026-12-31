@@ -79,6 +79,18 @@ body {
 .btn-block { display: block; width: 100%; }
 .btn-primary { background: var(--accent); color: var(--accent-dark); }
 .btn-outline { border-color: var(--accent); color: var(--accent); background: transparent; }
+.btn-app {
+  background: rgba(245, 205, 100, 0.14);
+  border-color: var(--gold);
+  color: var(--gold);
+  cursor: pointer;
+}
+.btn-app:hover { background: rgba(245, 205, 100, 0.24); }
+.btn-app.installed {
+  border-color: var(--border);
+  color: var(--muted);
+  cursor: default;
+}
 
 .hero { padding: 3.5rem 0 3rem; }
 .hero-grid {
@@ -493,11 +505,78 @@ input, select {
   z-index: 60;
 }
 
+.mobile-app-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 68;
+  background: rgba(7, 20, 16, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 0.42rem 0.25rem calc(0.42rem + env(safe-area-inset-bottom));
+  justify-content: space-around;
+  align-items: center;
+}
+.mobile-app-bar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 10px;
+}
+.mobile-app-bar a:active, .mobile-app-bar a:hover { color: var(--accent); }
+.mobile-app-bar .m-icon { font-size: 1.05rem; line-height: 1.1; }
+
+.install-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 90;
+}
+.install-modal-card {
+  width: min(400px, 100%);
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+.install-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+.install-modal-head img { border-radius: 12px; border: 1px solid var(--gold); flex-shrink: 0; }
+.install-modal-head > div { flex: 1; }
+.install-modal-head strong { display: block; color: var(--text); font-size: 1rem; }
+.install-guide-body { font-size: 0.9rem; color: var(--text); margin-bottom: 1rem; }
+.install-guide-body p { margin: 0.55rem 0; color: var(--muted); }
+.install-guide-body strong { color: var(--gold); }
+
 @media (max-width: 900px) {
   .nav-links { display: none; }
   .hero-grid, .fleet-grid, .pkg-grid, .occasion-grid, .contact-grid, .calc-grid { grid-template-columns: 1fr; }
   .hero-stats, .safety-strip, .qr-grid { grid-template-columns: repeat(2, 1fr); }
   .reviews-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .mobile-app-bar { display: flex; }
+  .footer { padding-bottom: 8.5rem; }
+  .floating-wa { bottom: 4.55rem; right: 0.85rem; padding: 0.62rem 1rem; font-size: 0.84rem; }
+  .ai-fab { bottom: 7.55rem; right: 0.85rem; padding: 0.56rem 0.95rem; font-size: 0.82rem; }
+  .ai-panel { bottom: 10.6rem; right: 0.85rem; }
 }
 @media (max-width: 560px) {
   .qr-grid { grid-template-columns: 1fr; }
