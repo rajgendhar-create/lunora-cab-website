@@ -88,7 +88,7 @@
       </div>
 
       <div class="privacy-note">
-        <strong>🔒 100% प्राइवेट सबमिशन:</strong> आपका नाम, मोबाइल नंबर, गाड़ी की जानकारी और दोनों फ़ोटो सीधे <strong>Lunora Cab ओनर के निजी Gmail और WhatsApp (99266 66406)</strong> पर जाते हैं। पब्लिक को कोई भी डेटा या फ़ोटो नहीं दिखता।
+        <strong>🔒 100% प्राइवेट सबमिशन:</strong> आपका नाम, मोबाइल नंबर, गाड़ी की जानकारी और दोनों फ़ोटो सीधे <strong>Lunora Cab ओनर के निजी Gmail और WhatsApp (99266 66309)</strong> पर जाते हैं। पब्लिक को कोई भी डेटा या फ़ोटो नहीं दिखता।
       </div>
 
       <div class="form-card form-card-gold">
@@ -183,9 +183,11 @@
 
   <script>
     const OWNER_EMAIL = "rajindore33@gmail.com";
-    const OWNER_GMAIL_ENDPOINT = "https://formsubmit.co/ajax/rajindore33@gmail.com";
-    const WHATSAPP_NUMBER = "919926666406";
+    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+    const WEB3FORMS_KEY = "4adcb924-1e39-43f8-ac5b-cb2243faf90e";
+    const WHATSAPP_NUMBER = "919926666309";
     const photoBlobs = { owner: null, car: null };
+    const photoImgs = { owner: null, car: null };
 
     function compressImageToBlob(file, maxSide = 1024, quality = 0.78) {
       return new Promise((resolve, reject) => {
@@ -203,7 +205,7 @@
             canvas.toBlob(
               (blob) => {
                 if (!blob) return reject(new Error("Compression failed"));
-                resolve({ blob, dataUrl: canvas.toDataURL("image/jpeg", quality) });
+                resolve({ blob, img, dataUrl: canvas.toDataURL("image/jpeg", quality) });
               },
               "image/jpeg",
               quality
@@ -224,6 +226,7 @@
         try {
           const out = await compressImageToBlob(file);
           photoBlobs[key] = out.blob;
+          photoImgs[key] = out.img;
           preview.innerHTML = "";
           const img = document.createElement("img");
           img.src = out.dataUrl;
@@ -231,6 +234,7 @@
           preview.appendChild(img);
         } catch {
           photoBlobs[key] = null;
+          photoImgs[key] = null;
           preview.textContent = "फ़ोटो लोड नहीं हुई — कृपया दोबारा चुनें।";
         }
       });
@@ -238,6 +242,39 @@
 
     bindPhoto("ownerPhotoInput", "ownerPhotoPreview", "owner");
     bindPhoto("carPhotoInput", "carPhotoPreview", "car");
+
+    function combinePhotosToSingleBlob(ownerImg, carImg) {
+      return new Promise((resolve) => {
+        if (!ownerImg && !carImg) return resolve(null);
+        const h = 560;
+        const pad = 16;
+        const labelH = 34;
+        const calcW = (im) => Math.max(260, Math.round((im.width / im.height) * h));
+        const w1 = ownerImg ? calcW(ownerImg) : 0;
+        const w2 = carImg ? calcW(carImg) : 0;
+        const totalW = pad + w1 + (ownerImg && carImg ? pad : 0) + w2 + pad;
+        const totalH = h + labelH + pad * 2;
+        const canvas = document.createElement("canvas");
+        canvas.width = totalW;
+        canvas.height = totalH;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#071410";
+        ctx.fillRect(0, 0, totalW, totalH);
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillStyle = "#f5cd64";
+        let x = pad;
+        if (ownerImg) {
+          ctx.drawImage(ownerImg, x, pad + labelH, w1, h);
+          ctx.fillText("OWNER / DRIVER PHOTO", x, pad + 22);
+          x += w1 + pad;
+        }
+        if (carImg) {
+          ctx.drawImage(carImg, x, pad + labelH, w2, h);
+          ctx.fillText("CAR PHOTO", x, pad + 22);
+        }
+        canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.78);
+      });
+    }
 
     function showStatus(html, isError = false) {
       const el = document.getElementById("dStatus");
@@ -276,10 +313,10 @@
       showStatus("⏳ आपकी डिटेल और फ़ोटो Lunora Cab के निजी Gmail पर भेजी जा रही हैं...");
 
       const fd = new FormData();
-      fd.append("_subject", `New Car Attach: ${model} (${carNumber}) — Lunora Cab`);
-      fd.append("_template", "table");
-      fd.append("_captcha", "false");
-      fd.append("_honey", "");
+      fd.append("access_key", WEB3FORMS_KEY);
+      fd.append("from_name", "Lunora Cab Partner Form");
+      fd.append("subject", `New Car Attach: ${model} (${carNumber}) — Lunora Cab`);
+      fd.append("botcheck", "");
       fd.append("Form Type", "Car Owner Photo Registration");
       fd.append("Owner / Driver Name", name);
       fd.append("Mobile", phone);
@@ -289,32 +326,33 @@
       fd.append("Availability", availability);
       fd.append("City", city);
       fd.append("Notes", notes);
-      if (photoBlobs.owner) fd.append("owner_photo", photoBlobs.owner, `owner_${phone.replace(/[^0-9]/g, "")}.jpg`);
-      if (photoBlobs.car) fd.append("car_photo", photoBlobs.car, `car_${carNumber.replace(/[^A-Za-z0-9]/g, "")}.jpg`);
+
+      // Web3Forms free tier supports 1 attachment (max 5MB) -> combine both photos cleanly if both uploaded
+      const combinedBlob = await combinePhotosToSingleBlob(photoImgs.owner, photoImgs.car);
+      if (combinedBlob) {
+        fd.append("attachment", combinedBlob, `lunora_${carNumber.replace(/[^A-Za-z0-9]/g, "") || "partner"}.jpg`);
+      }
 
       let gmailMsg = "";
       try {
-        const res = await fetch(OWNER_GMAIL_ENDPOINT, {
+        const res = await fetch(WEB3FORMS_ENDPOINT, {
           method: "POST",
-          headers: { Accept: "application/json" },
           body: fd,
         });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && String(data.success) !== "false") {
-          gmailMsg = "✅ धन्यवाद! आपकी जानकारी और फ़ोटो <strong>Lunora Cab के निजी Gmail</strong> पर सेव हो गई हैं।";
-        } else if (/activat/i.test(data.message || "")) {
-          gmailMsg = "⚠️ Owner के Gmail में पहली बार का <strong>'Activate Form'</strong> क्लिक बाकी है — फ़िलहाल नीचे WhatsApp बटन दबाकर फ़ोटो भेज दें।";
+        if (res.ok && data.success) {
+          gmailMsg = `✅ धन्यवाद! आपकी जानकारी${combinedBlob ? " और फ़ोटो" : ""} <strong>Lunora Cab के निजी Gmail (${OWNER_EMAIL})</strong> पर सेव हो गई हैं।`;
         } else {
-          gmailMsg = "⚠️ Gmail अपलोड पूरा नहीं हो पाया — कृपया नीचे WhatsApp बटन दबाकर भेज दें।";
+          gmailMsg = "⚠️ Gmail अपलोड पूरा नहीं हो पाया (" + (data.message || "error") + ") — कृपया नीचे WhatsApp या Gmail बटन दबाकर भेज दें।";
         }
       } catch {
-        gmailMsg = "⚠️ नेटवर्क के कारण Gmail पर नहीं जा सका — कृपया नीचे WhatsApp बटन दबाकर भेज दें।";
+        gmailMsg = "⚠️ नेटवर्क के कारण Gmail पर नहीं जा सका — कृपया नीचे WhatsApp या Gmail बटन दबाकर भेज दें।";
       }
 
       btn.disabled = false;
       window.open(waUrl, "_blank", "noopener,noreferrer");
       showStatus(
-        `${gmailMsg}<br/><a class="wa-cta-inline" href="${waUrl}" target="_blank" rel="noopener noreferrer">📲 WhatsApp (99266 66406) →</a> <a class="wa-cta-inline" style="background:var(--gold);color:#161103;margin-left:0.35rem;" href="${mailUrl}">✉️ Gmail भेजें →</a>`
+        `${gmailMsg}<br/><a class="wa-cta-inline" href="${waUrl}" target="_blank" rel="noopener noreferrer">📲 WhatsApp (99266 66309) →</a> <a class="wa-cta-inline" style="background:var(--gold);color:#161103;margin-left:0.35rem;" href="${mailUrl}">✉️ Gmail भेजें →</a>`
       );
     });
   </script>
