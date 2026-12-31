@@ -28,21 +28,21 @@
       "name": "Fare Calculator",
       "short_name": "Fare",
       "description": "Check Indore cab fares instantly",
-      "url": "/#calculator",
+      "url": "/fare.html",
       "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Tour Packages",
       "short_name": "Packages",
       "description": "Ujjain, Omkareshwar & Full Day packages",
-      "url": "/#packages",
+      "url": "/packages.html",
       "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Pay UPI Advance",
       "short_name": "Pay QR",
       "description": "Scan UPI QR to pay booking advance",
-      "url": "/#qrcodes",
+      "url": "/contact.html",
       "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
     }
   ]
