@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Owner Overview Dashboard — Lunora Cab</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="admin.css?v=1" />
+</head>
+<body class="admin-body">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="admin.html" class="brand">
+        <img src="images/12_lunora_logo_card.jpg?v=2" alt="Lunora Cab logo" class="brand-logo-img" width="78" height="44" />
+        <span>
+          <strong>OWNER PORTAL</strong>
+          <small>PRIVATE · ADMIN ONLY</small>
+        </span>
+      </a>
+      <nav class="admin-nav" aria-label="Owner dashboards">
+        <a href="admin.html" class="active">1. Overview</a>
+        <a href="admin-bookings.html">2. Bookings</a>
+        <a href="admin-cars.html">3. Attached Cars</a>
+        <a href="index.html">Public Site ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <div class="section-head">
+      <span class="eyebrow">Dashboard 1 of 3 · Site Administration</span>
+      <h2>Lunora Cab Owner Control Hub</h2>
+      <p>Sirf owners ke liye private portal. Public users sirf booking ya car-attach form bhar sakte hain — koi bhi saved data ya photo public ko nahi dikhta.</p>
+    </div>
+
+    <div id="lockBanner" class="lock-banner"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><span>Total Bookings</span><strong id="kpiBookings">—</strong></div>
+      <div class="kpi-card gold"><span>New Bookings</span><strong id="kpiNewBookings">—</strong></div>
+      <div class="kpi-card"><span>Attached Cars</span><strong id="kpiCars">—</strong></div>
+      <div class="kpi-card gold"><span>Pending Car Approvals</span><strong id="kpiPendingCars">—</strong></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-tile">
+        <span class="tag">Dashboard 2</span>
+        <h3>Customer Bookings</h3>
+        <p>Customer name, mobile, pickup/drop, vehicle choice, status update (New / Confirmed / Completed), 1-tap Call/WhatsApp &amp; CSV export.</p>
+        <a class="btn btn-primary btn-sm" href="admin-bookings.html">Open Bookings Dashboard →</a>
+      </div>
+
+      <div class="dash-tile gold">
+        <span class="tag tag-gold">Dashboard 3</span>
+        <h3>Attached Cars &amp; Drivers</h3>
+        <p>Driver/owner name, phone, car model, MP09 number, owner &amp; car photos (private Google Drive links), Approve/Reject status &amp; CSV export.</p>
+        <a class="btn btn-gold btn-sm" href="admin-cars.html">Open Attached Cars →</a>
+      </div>
+
+      <div class="dash-tile">
+        <span class="tag">Quick Links</span>
+        <h3>Public Site &amp; Accounts</h3>
+        <p>Open customer forms, live website, photo registration page, Google Business Profile, or Instagram quickly.</p>
+        <div class="row-actions">
+          <a href="index.html#customer-form" target="_blank" rel="noopener noreferrer">Booking Form</a>
+          <a href="attach-car.html" target="_blank" rel="noopener noreferrer">Attach Car Page</a>
+          <a href="https://www.instagram.com/lunoracab/" target="_blank" rel="noopener noreferrer">@lunoracab</a>
+          <a href="https://www.google.com/search?q=Lunora+Cab+Indore" target="_blank" rel="noopener noreferrer">Google Profile</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="form-card">
+      <span class="eyebrow">Current Live Website Rates</span>
+      <h3>Active Tariff Summary (lunoracab.com)</h3>
+      <div style="overflow-x:auto;">
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>Route / Package</th>
+              <th>Swift Dzire</th>
+              <th>Ertiga CNG / MG Windsor EV</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Indore → Ujjain</td><td><strong>₹3,200</strong></td><td><strong>₹3,800</strong></td><td>Bhasma Aarti pickup available</td></tr>
+            <tr><td>Indore → Omkareshwar</td><td><strong>₹3,200</strong></td><td><strong>₹4,500</strong></td><td>AC owner-driven cab</td></tr>
+            <tr><td>Local Hourly (12 km/hr)</td><td><strong>₹400/hr</strong></td><td><strong>₹450/hr</strong></td><td>Extra ₹12/km</td></tr>
+            <tr><td>Full Day City (250 km)</td><td><strong>₹3,500</strong></td><td><strong>₹4,500</strong></td><td>Extra ₹12/km · ₹2,000 advance</td></tr>
+            <tr><td>Outstation MP (200 km+)</td><td><strong>₹11/km</strong></td><td><strong>₹11/km</strong></td><td>Innova Crysta: Custom quote</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small" style="margin:0.85rem 0 0;">UPI ID: <strong>9926253131@ptaxis</strong> · Booking Phone/WhatsApp: <strong>+91 99266 66406</strong> · Privacy: Saved customer/driver rows live strictly inside your private Google Sheet &amp; Google Drive (protected by <code>ADMIN_KEY</code>).</p>
+    </section>
+  </main>
+
+  <script src="admin.js?v=1"></script>
+  <script>
+    async function loadOverview() {
+      try {
+        const [bRes, cRes] = await Promise.all([
+          fetchOwnerRecords("bookings"),
+          fetchOwnerRecords("cars"),
+        ]);
+        if (bRes.ok) {
+          document.getElementById("kpiBookings").textContent = bRes.records.length;
+          document.getElementById("kpiNewBookings").textContent = bRes.records.filter(
+            (r) => String(r.status || "New").toLowerCase() === "new"
+          ).length;
+        }
+        if (cRes.ok) {
+          document.getElementById("kpiCars").textContent = cRes.records.length;
+          document.getElementById("kpiPendingCars").textContent = cRes.records.filter(
+            (r) => String(r.status || "Pending").toLowerCase() === "pending"
+          ).length;
+        }
+      } catch (err) {
+        const b = document.getElementById("lockBanner");
+        const p = document.createElement("p");
+        p.className = "form-status status-err";
+        p.style.marginTop = "0.75rem";
+        p.textContent = "Error: " + err.message;
+        b.appendChild(p);
+      }
+    }
+    renderLockBanner("lockBanner", loadOverview);
+    loadOverview();
+  </script>
+</body>
+</html>
