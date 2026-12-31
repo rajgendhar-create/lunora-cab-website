@@ -1,0 +1,49 @@
+{
+  "name": "Lunora Cab Indore — Owner-Driven Cab",
+  "short_name": "Lunora Cab",
+  "description": "24x7 owner-driven cab service in Indore (No Driver · Only Owner). MG Windsor EV, Toyota Innova Crysta, Ertiga CNG & Swift Dzire. Call/WhatsApp 99266 66406.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071410",
+  "theme_color": "#071410",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Fare Calculator",
+      "short_name": "Fare",
+      "description": "Check Indore cab fares instantly",
+      "url": "/#calculator",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Tour Packages",
+      "short_name": "Packages",
+      "description": "Ujjain, Omkareshwar & Full Day packages",
+      "url": "/#packages",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Pay UPI Advance",
+      "short_name": "Pay QR",
+      "description": "Scan UPI QR to pay booking advance",
+      "url": "/#qrcodes",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
