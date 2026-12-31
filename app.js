@@ -1,4 +1,5 @@
 const WHATSAPP_NUMBER = "919926666406";
+const OWNER_GMAIL_ENDPOINT = "https://formsubmit.co/ajax/lunoracabservice@gmail.com";
 
 const RATES = {
   ujjain: { dzire: 3200, ertiga: 3800, windsor: 3800, innova: null },
@@ -280,10 +281,33 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Customer Enquiry / Booking Form -> WhatsApp handoff
+  async function sendToOwnerGmail(subject, fields) {
+    const fd = new FormData();
+    fd.append("_subject", subject);
+    fd.append("_template", "table");
+    fd.append("_captcha", "false");
+    fd.append("_honey", "");
+    Object.entries(fields).forEach(([k, v]) => fd.append(k, String(v ?? "")));
+    const res = await fetch(OWNER_GMAIL_ENDPOINT, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: fd,
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok && String(data.success) !== "false", message: data.message || "" };
+  }
+
+  function setFormStatus(el, html, isWarn = false) {
+    if (!el) return;
+    el.innerHTML = html;
+    el.classList.remove("hidden", "status-warn");
+    if (isWarn) el.classList.add("status-warn");
+  }
+
+  // Customer Enquiry / Booking Form -> BOTH Gmail & WhatsApp
   const custForm = document.getElementById("customerForm");
   if (custForm) {
-    custForm.addEventListener("submit", (e) => {
+    custForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
@@ -302,20 +326,45 @@ document.addEventListener("DOMContentLoaded", () => {
         `• Vehicle: ${vehicle}\n` +
         `• Date & Time: ${dt}\n` +
         `• Notes: ${notes}`;
-
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const btn = custForm.querySelector('button[type="submit"]');
       const statusEl = document.getElementById("custFormMsg");
-      if (statusEl) {
-        statusEl.textContent = "WhatsApp खुल गया है! मैसेज भेजें — हम तुरंत कन्फ़र्म करेंगे।";
-        statusEl.classList.remove("hidden");
+      if (btn) btn.disabled = true;
+
+      let gmailNote = "Gmail पर सेव नहीं हो पाया";
+      try {
+        const gRes = await sendToOwnerGmail("New Customer Booking — Lunora Cab", {
+          "Form Type": "Customer Booking Enquiry",
+          Name: name,
+          Mobile: phone,
+          Pickup: pickup,
+          "Drop / Route": drop,
+          Vehicle: vehicle,
+          "Travel Date & Time": dt,
+          Notes: notes,
+        });
+        if (gRes.ok) {
+          gmailNote = "✅ Gmail पर सेव हो गया!";
+        } else if (/activat/i.test(gRes.message)) {
+          gmailNote = "⚠️ Gmail एक्टिवेशन बाकी है — Owner के Gmail में 'Activate Form' क्लिक करें";
+        }
+      } catch {
+        gmailNote = "⚠️ Gmail कनेक्शन में दिक्कत — WhatsApp पर भेजें";
       }
+
+      if (btn) btn.disabled = false;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      setFormStatus(
+        statusEl,
+        `${gmailNote}<br/><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:underline;">📲 WhatsApp पर भी भेजें (99266 66406) →</a>`
+      );
     });
   }
 
-  // Attach Your Car Form -> WhatsApp handoff
+  // Attach Your Car Form -> BOTH Gmail & WhatsApp
   const carForm = document.getElementById("attachCarForm");
   if (carForm) {
-    carForm.addEventListener("submit", (e) => {
+    carForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const owner = document.getElementById("ownerName").value.trim();
       const phone = document.getElementById("ownerPhone").value.trim();
@@ -335,13 +384,38 @@ document.addEventListener("DOMContentLoaded", () => {
         `• Availability: ${avail}\n` +
         `• Notes: ${notes}\n\n` +
         `(Attaching RC, DL, Insurance & car photos next)`;
-
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const btn = carForm.querySelector('button[type="submit"]');
       const statusEl = document.getElementById("carFormMsg");
-      if (statusEl) {
-        statusEl.textContent = "WhatsApp खुल गया है! उसी चैट में RC, DL, Insurance व गाड़ी की फ़ोटो भेज दें।";
-        statusEl.classList.remove("hidden");
+      if (btn) btn.disabled = true;
+
+      let gmailNote = "Gmail पर सेव नहीं हो पाया";
+      try {
+        const gRes = await sendToOwnerGmail("New Car Attach Request — Lunora Cab", {
+          "Form Type": "Car Attach Request",
+          "Owner / Driver": owner,
+          Mobile: phone,
+          "Car Model": model,
+          "Fuel Type": fuel,
+          "Vehicle Number": regNo,
+          Availability: avail,
+          Notes: notes,
+        });
+        if (gRes.ok) {
+          gmailNote = "✅ Gmail पर सेव हो गया!";
+        } else if (/activat/i.test(gRes.message)) {
+          gmailNote = "⚠️ Gmail एक्टिवेशन बाकी है — Owner के Gmail में 'Activate Form' क्लिक करें";
+        }
+      } catch {
+        gmailNote = "⚠️ Gmail कनेक्शन में दिक्कत — WhatsApp पर भेजें";
       }
+
+      if (btn) btn.disabled = false;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      setFormStatus(
+        statusEl,
+        `${gmailNote}<br/><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:underline;">📲 WhatsApp पर फ़ोटो व डिटेल भेजें (99266 66406) →</a>`
+      );
     });
   }
 });
