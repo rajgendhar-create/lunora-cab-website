@@ -78,6 +78,7 @@ body {
 .btn-sm { padding: 0.52rem 1.05rem; font-size: 0.86rem; }
 .btn-block { display: block; width: 100%; }
 .btn-primary { background: var(--accent); color: var(--accent-dark); }
+.btn-gold { background: var(--gold); color: #161103; cursor: pointer; }
 .btn-outline { border-color: var(--accent); color: var(--accent); background: transparent; }
 .btn-app {
   background: rgba(245, 205, 100, 0.14);
@@ -180,13 +181,48 @@ h1 { font-size: clamp(2.1rem, 4.5vw, 3.35rem); line-height: 1.12; margin: 0.9rem
   gap: 1rem;
 }
 label { display: flex; flex-direction: column; gap: 0.35rem; color: var(--muted); font-size: 0.9rem; }
-input, select {
+input, select, textarea {
   background: var(--bg);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 9px;
   padding: 0.7rem 0.85rem;
   font: inherit;
+  width: 100%;
+}
+textarea { resize: vertical; min-height: 60px; }
+
+.forms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.form-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+}
+.form-card-gold { border-color: rgba(245, 205, 100, 0.55); }
+.form-card h3 { margin: 0.5rem 0 0.25rem; }
+.form-card > p { margin: 0 0 1rem; }
+.tag-gold { background: rgba(245, 205, 100, 0.16); color: var(--gold); }
+.stack-form { display: flex; flex-direction: column; gap: 0.85rem; }
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.form-status {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 9px;
+  background: rgba(108, 227, 135, 0.14);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 .calc-result {
   margin-top: 1.4rem;
@@ -213,6 +249,32 @@ input, select {
   overflow: hidden;
 }
 .car-card img { width: 100%; height: 260px; object-fit: cover; display: block; }
+.img-pos-low { object-position: center 72%; }
+.img-pos-birthday { object-position: center 68%; }
+.car-placeholder {
+  width: 100%;
+  height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at top, #173a2d 0%, #0a1b15 100%);
+  border-bottom: 1px solid var(--border);
+}
+.car-placeholder-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  border: 1px solid rgba(245, 205, 100, 0.45);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+.car-placeholder strong { font-size: 1.55rem; color: var(--text); }
+.car-placeholder small { color: var(--muted); font-size: 0.88rem; }
 .car-body { padding: 1.15rem; }
 .car-body h3 { margin: 0.45rem 0; }
 .car-body ul { margin: 0.5rem 0 1rem; padding-left: 1.2rem; color: var(--muted); }
@@ -567,7 +629,7 @@ input, select {
 
 @media (max-width: 900px) {
   .nav-links { display: none; }
-  .hero-grid, .fleet-grid, .pkg-grid, .occasion-grid, .contact-grid, .calc-grid { grid-template-columns: 1fr; }
+  .hero-grid, .fleet-grid, .pkg-grid, .occasion-grid, .contact-grid, .calc-grid, .forms-grid { grid-template-columns: 1fr; }
   .hero-stats, .safety-strip, .qr-grid { grid-template-columns: repeat(2, 1fr); }
   .reviews-grid { grid-template-columns: 1fr; }
 }
@@ -579,5 +641,6 @@ input, select {
   .ai-panel { bottom: 10.6rem; right: 0.85rem; }
 }
 @media (max-width: 560px) {
+  .form-row-2 { grid-template-columns: 1fr; }
   .qr-grid { grid-template-columns: 1fr; }
 }
