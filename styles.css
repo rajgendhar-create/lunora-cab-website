@@ -12,14 +12,17 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
+img { max-width: 100%; height: auto; }
 
 .container { width: min(1160px, 92%); margin: 0 auto; }
 .hidden { display: none !important; }
@@ -789,11 +792,63 @@ textarea { resize: vertical; min-height: 60px; }
   .reviews-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
+  .container { width: 94%; }
+  .nav-inner { padding: 0.55rem 0; gap: 0.5rem; }
+  .brand { gap: 0.45rem; min-width: 0; }
+  .brand-logo-img { height: 34px; max-width: 58px; border-radius: 7px; }
+  .brand strong { font-size: 0.92rem; line-height: 1.1; display: block; white-space: nowrap; }
+  .brand small { font-size: 0.56rem; letter-spacing: 0.04em; white-space: nowrap; }
+  .nav-inner > .btn-sm { padding: 0.4rem 0.72rem; font-size: 0.72rem; white-space: nowrap; flex-shrink: 0; }
+
+  .top-tabs { padding: 0.42rem 0; gap: 0.38rem; scroll-snap-type: x proximity; }
+  .top-tabs a { font-size: 0.78rem; padding: 0.32rem 0.7rem; scroll-snap-align: start; }
+
+  .hero { padding: 1.5rem 0 1.75rem; }
+  .badge { font-size: 0.68rem; padding: 0.24rem 0.65rem; }
+  h1 { font-size: 1.72rem; line-height: 1.18; margin: 0.65rem 0; }
+  .hero-sub { font-size: 0.93rem; }
+  .hero-cta { gap: 0.55rem; margin: 1.1rem 0; }
+  .hero-cta .btn { padding: 0.6rem 0.95rem; font-size: 0.85rem; flex: 1 1 auto; }
+  .hero-stats { gap: 0.5rem; margin-top: 1rem; }
+  .hero-stats div { padding: 0.6rem; }
+  .hero-stats strong { font-size: 1rem; }
+  .hero-stats span { font-size: 0.72rem; }
+  .hero-img-main { aspect-ratio: 4 / 3; max-height: 320px; }
+  .hero-float-card { left: 0.65rem; right: 0.65rem; bottom: 0.65rem; padding: 0.52rem 0.75rem; }
+  .hero-float-card strong { font-size: 0.88rem; }
+  .hero-float-card span { font-size: 0.76rem; }
+
+  .brand-banner-section { padding: 0 0 1.25rem; }
+  .section { padding: 2rem 0; }
+  .section-head { margin-bottom: 1.15rem; }
+  .section h2 { font-size: 1.45rem; }
+
+  .calc-card, .form-card, .about-card, .contact-card, .pkg-card { padding: 1.05rem; }
+  .fare-big { font-size: 1.7rem; }
+  .calc-result { flex-direction: column; align-items: stretch; }
+  .calc-actions .btn { flex: 1 1 auto; }
+
+  .car-card img { height: 210px; }
+  .occ-card img { height: 215px; }
+  .safety-strip img { height: 112px; }
+  .map-wrap iframe { min-height: 250px; }
+  .pay-hero-card { padding: 1.25rem 1rem; }
+  .pay-hero-card .qr-frame { max-width: 220px; }
+
+  /* Prevent iOS Safari forced zoom when tapping inputs */
+  input, select, textarea { font-size: 16px; }
+
   .mobile-app-bar { display: flex; }
-  .footer { padding-bottom: 8.5rem; }
-  .floating-wa { bottom: 4.55rem; right: 0.85rem; padding: 0.62rem 1rem; font-size: 0.84rem; }
-  .ai-fab { bottom: 7.55rem; right: 0.85rem; padding: 0.56rem 0.95rem; font-size: 0.82rem; }
-  .ai-panel { bottom: 10.6rem; right: 0.85rem; }
+  .mobile-app-bar a { font-size: 0.66rem; padding: 0.18rem 0.35rem; }
+  .mobile-app-bar .m-icon { font-size: 1rem; }
+  .footer { padding: 1.1rem 0 7.6rem; font-size: 0.82rem; }
+  .floating-wa { bottom: 4.15rem; right: 0.65rem; padding: 0.52rem 0.85rem; font-size: 0.78rem; }
+  .ai-fab { bottom: 6.75rem; right: 0.65rem; padding: 0.48rem 0.82rem; font-size: 0.76rem; }
+  .ai-panel { bottom: 9.4rem; right: 0.65rem; width: calc(100vw - 1.3rem); max-height: 60vh; }
+}
+@media (max-width: 420px) {
+  .brand small { display: none; }
+  .nav-inner > .btn-sm { font-size: 0.68rem; padding: 0.36rem 0.6rem; }
 }
 @media (max-width: 560px) {
   .form-row-2 { grid-template-columns: 1fr; }
