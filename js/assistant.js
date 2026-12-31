@@ -1,0 +1,103 @@
+// Lunora Cab — Bilingual Assistant Widget (Reads Single-Source window.LUNORA_DATA)
+(() => {
+  const toggleBtn = document.getElementById("aiChatToggle");
+  const panel = document.getElementById("aiChatPanel");
+  if (!toggleBtn || !panel) return;
+
+  const D = window.LUNORA_DATA;
+  const closeBtn = document.getElementById("aiChatClose");
+  const msgs = document.getElementById("aiMessages");
+  const form = document.getElementById("aiForm");
+  const input = document.getElementById("aiInput");
+  const R = D.rates;
+  const P = D.policies;
+
+  function replyFor(rawText) {
+    const q = rawText.toLowerCase();
+    const waUrl = `https://wa.me/${D.brand.whatsappDigits}?text=${encodeURIComponent("Hi Lunora Cab, " + rawText)}`;
+    const wa = `<a href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp ${D.brand.whatsappPhone}</a>`;
+    const link = (href, label) => `<a href="${href}">${label}</a>`;
+
+    if (/(innova|crysta|इन्नोवा|क्रिस्टा)/.test(q) && !/(dzire|ertiga|windsor|all|rate|list|chart)/.test(q)) {
+      return `<strong>Toyota Innova Crysta (7-Seater):</strong>\n• Per KM: <strong>₹${R.outstation.innova}/km</strong>\n• Full Day (${P.fullDayKm} km): <strong>₹${R.fullday.innova.toLocaleString("en-IN")} fixed</strong>\n• Advance: ₹${P.fullDayAdvance.toLocaleString("en-IN")}\n\n${link("fleet.html", "View Fleet")} · ${wa}`;
+    }
+    if (/(windsor|ev\b|electric|विंडसर|इलेक्ट्रिक)/.test(q) && !/(dzire|ertiga|innova|wedding|shaadi|shadi|dulha|birthday|bday|all|rate|list)/.test(q)) {
+      return `<strong>MG Windsor EV (Green Plate):</strong>\n• Per Day (${P.fullDayKm} km): <strong>₹${R.fullday.windsor.toLocaleString("en-IN")}</strong>\n• Per KM: <strong>₹${R.outstation.windsor}/km</strong>\n• Ujjain ₹${R.ujjain.windsor.toLocaleString("en-IN")} · Omkareshwar ₹${R.omkareshwar.windsor.toLocaleString("en-IN")}\n• Local Hourly: ₹${R.hourly.windsor}/hr (${P.hourlyKmPerHr} km)\n\n${link("fleet.html", "View Fleet")} · ${wa}`;
+    }
+    if (/(ertiga|अर्टिगा|7 ?seater)/.test(q) && !/(dzire|windsor|innova|all|rate|list)/.test(q)) {
+      return `<strong>Maruti Ertiga CNG (7-Seater · Safety Cam):</strong>\n• Ujjain ₹${R.ujjain.ertiga.toLocaleString("en-IN")} · Omkareshwar ₹${R.omkareshwar.ertiga.toLocaleString("en-IN")}\n• Full Day (${P.fullDayKm} km): ₹${R.fullday.ertiga.toLocaleString("en-IN")}\n• Hourly: ₹${R.hourly.ertiga}/hr (${P.hourlyKmPerHr} km) · Outstation ₹${R.outstation.ertiga}/km\n\n${link("fleet.html", "View Fleet")} · ${wa}`;
+    }
+    if (/(dzire|desire|swift|डिज़ायर|स्विफ्ट|sedan)/.test(q) && !/(ertiga|windsor|innova|all|rate|list)/.test(q)) {
+      return `<strong>Swift Dzire (Sedan):</strong>\n• Ujjain ₹${R.ujjain.dzire.toLocaleString("en-IN")} · Omkareshwar ₹${R.omkareshwar.dzire.toLocaleString("en-IN")}\n• Full Day (${P.fullDayKm} km): ₹${R.fullday.dzire.toLocaleString("en-IN")}\n• Hourly: ₹${R.hourly.dzire}/hr (${P.hourlyKmPerHr} km) · Outstation ₹${R.outstation.dzire}/km\n\n${link("fare.html", "Fare Calculator")} · ${wa}`;
+    }
+    if (/(ujjain|mahakal|bhasma|उज्जैन|महाकाल|भस्म)/.test(q)) {
+      return `<strong>Indore → Ujjain (Mahakal Darshan):</strong>\n• Dzire: <strong>₹${R.ujjain.dzire.toLocaleString("en-IN")}</strong>\n• Ertiga CNG: <strong>₹${R.ujjain.ertiga.toLocaleString("en-IN")}</strong>\n• MG Windsor EV: <strong>₹${R.ujjain.windsor.toLocaleString("en-IN")}</strong>\n• Innova Crysta: ₹${R.outstation.innova}/km · Full Day ₹${R.fullday.innova.toLocaleString("en-IN")}\n\nEarly Bhasma Aarti pickup available (${D.brand.tagline}). ${wa}`;
+    }
+    if (/(omkar|maheshwar|mandu|outstation|circuit|ओंकारेश्वर|महेश्वर|मांडू|आउटस्टेशन)/.test(q)) {
+      return `<strong>Omkareshwar &amp; Outstation MP:</strong>\n• Omkareshwar: Dzire ₹${R.omkareshwar.dzire.toLocaleString("en-IN")} · Ertiga / Windsor EV ₹${R.omkareshwar.ertiga.toLocaleString("en-IN")}\n• Outstation (${P.outstationMinKm} km+): Dzire/Ertiga ₹${R.outstation.dzire}/km · Windsor EV ₹${R.outstation.windsor}/km · Innova ₹${R.outstation.innova}/km\n\n${link("packages.html", "Tour Packages")} · ${wa}`;
+    }
+    if (/(local|hourly|full ?day|airport|city|घंटा|लोकल|एयरपोर्ट|फुल ?डे)/.test(q)) {
+      return `<strong>Indore Local, Full Day (${P.fullDayKm} km) &amp; Airport:</strong>\n• Dzire: ₹${R.hourly.dzire}/hr · Day ₹${R.fullday.dzire.toLocaleString("en-IN")}\n• Ertiga CNG: ₹${R.hourly.ertiga}/hr · Day ₹${R.fullday.ertiga.toLocaleString("en-IN")}\n• Windsor EV: ₹${R.hourly.windsor}/hr · Day ₹${R.fullday.windsor.toLocaleString("en-IN")} · ₹${R.outstation.windsor}/km\n• Innova Crysta: Day ₹${R.fullday.innova.toLocaleString("en-IN")} fixed · ₹${R.outstation.innova}/km\n• Extra km: ₹${P.extraKmRate}/km · Full Day advance: ₹${P.fullDayAdvance.toLocaleString("en-IN")}\n\n${link("fare.html", "Fare Calculator")} · ${wa}`;
+    }
+    if (/(wedding|shaadi|shadi|dulha|birthday|bday|surprise|शादी|दूल्हा|बर्थडे)/.test(q)) {
+      return `<strong>Wedding &amp; Birthday EV Setups:</strong>\n• Flower-decorated MG Windsor EV for dulha / wedding entry\n• Late-night safe Birthday Boot Surprise EV setup\n• Innova Crysta VIP fleet (₹${R.outstation.innova}/km · Day ₹${R.fullday.innova.toLocaleString("en-IN")})\n\n${link("fleet.html", "See Real Setups")} · ${wa}`;
+    }
+    if (/(attach|partner|register|apni gadi|gaadi jod|car jod|अटैच|पार्टनर)/.test(q)) {
+      return `<strong>Attach Your Car With Lunora Cab:</strong>\nUpload your name, mobile, vehicle details &amp; Owner + Car photos privately (sent to owner Gmail &amp; WhatsApp only).\n\n${link("attach-car.html", "Open Attach Cab Page")}`;
+    }
+    if (/(upi|pay|advance|qr|address|location|pata|kahan|where|scheme|vijay nagar|पता|कहाँ|पेमेंट|एडवांस)/.test(q)) {
+      return `<strong>Address &amp; Payment:</strong>\n${D.brand.address}\n\n• UPI: <strong>${D.brand.upiId}</strong> (${D.brand.upiName})\n• Advance: ₹${P.standardAdvance} standard · ₹${P.fullDayAdvance.toLocaleString("en-IN")} Full Day\n\n${link("payment.html", "Open Payment Page")} · ${link("contact.html", "Map & Contact")}`;
+    }
+    if (/(review|rating|trust|safe|camera|owner|driver|google|रिव्यू|सेफ|कैमरा|ओनर)/.test(q)) {
+      return `<strong>${D.brand.rating}★ across ${D.brand.reviewCount} Google Reviews</strong>\n• ${D.brand.tagline} — owner drives personally\n• In-car safety camera in Ertiga CNG\n\n${link("reviews.html", "Read Reviews")} · ${wa}`;
+    }
+    if (/(rate|price|fare|kitna|kiraya|tariff|chart|list|km|रेट|किराया|कितना)/.test(q)) {
+      return `<strong>Current Rate Card (${D.brand.name}):</strong>\n• Dzire: Ujjain ₹${R.ujjain.dzire.toLocaleString("en-IN")} · Day ₹${R.fullday.dzire.toLocaleString("en-IN")} · ₹${R.outstation.dzire}/km\n• Ertiga CNG: Ujjain ₹${R.ujjain.ertiga.toLocaleString("en-IN")} · Day ₹${R.fullday.ertiga.toLocaleString("en-IN")} · ₹${R.outstation.ertiga}/km\n• Windsor EV: Ujjain ₹${R.ujjain.windsor.toLocaleString("en-IN")} · Day ₹${R.fullday.windsor.toLocaleString("en-IN")} · ₹${R.outstation.windsor}/km\n• Innova Crysta: Day ₹${R.fullday.innova.toLocaleString("en-IN")} · ₹${R.outstation.innova}/km\n• Extra km: ₹${P.extraKmRate}/km\n\n${link("fare.html", "Fare Calculator")} · ${wa}`;
+    }
+    if (/(book|number|phone|call|whatsapp|email|gmail|contact|नंबर|कॉल|बुक)/.test(q)) {
+      return `<strong>Contact ${D.brand.fullName}:</strong>\n• WhatsApp: ${wa}\n• Call: <a href="tel:${D.brand.callPhoneE164}">${D.brand.callPhone}</a>\n• Email: ${D.brand.email}\n\n${link("book.html", "Open Booking Form")}`;
+    }
+    return `Namaste! Ask me about rates (Dzire, Ertiga CNG, Windsor EV ₹${R.outstation.windsor}/km, Innova Crysta ₹${R.outstation.innova}/km), Ujjain/Omkareshwar packages, Wedding EV, Attach Your Car, or UPI payment.\n\nQuick links: ${link("book.html", "Book Cab")} · ${wa}`;
+  }
+
+  function addMsg(htmlText, cls) {
+    const div = document.createElement("div");
+    div.className = `ai-msg ${cls}`;
+    if (cls === "user") div.textContent = htmlText;
+    else div.innerHTML = htmlText;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function setOpen(open) {
+    panel.classList.toggle("hidden", !open);
+    toggleBtn.setAttribute("aria-expanded", String(open));
+    if (open && !msgs.children.length) {
+      addMsg(
+        `Namaste! Welcome to <strong>${D.brand.fullName}</strong> (${D.brand.tagline}). Ask in Hindi or English about fares, routes, fleet, or booking.`,
+        "bot"
+      );
+    }
+  }
+
+  function handleAsk(text) {
+    const clean = text.trim();
+    if (!clean) return;
+    addMsg(clean, "user");
+    addMsg(replyFor(clean), "bot");
+  }
+
+  toggleBtn.addEventListener("click", () => setOpen(panel.classList.contains("hidden")));
+  closeBtn.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.classList.contains("hidden")) setOpen(false);
+  });
+  panel.querySelectorAll(".ai-chip").forEach((chip) => {
+    chip.addEventListener("click", () => handleAsk(chip.dataset.q || chip.textContent));
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handleAsk(input.value);
+    input.value = "";
+  });
+})();

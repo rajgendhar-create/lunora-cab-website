@@ -3,123 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book a Cab Online — Lunora Cab Indore</title>
-  <meta name="description" content="Submit your cab booking enquiry directly to Lunora Cab owner Gmail and WhatsApp 99266 66309." />
-  <meta name="theme-color" content="#071410" />
+  <title>Book a Cab — Lunora Cab Indore</title>
+  <meta name="description" content="Submit booking enquiries directly to rajindore33@gmail.com and WhatsApp 99266 66309." />
+  
+  <meta name="theme-color" content="#143a28" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lunora Cab" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/bundle.min.css?v=20261231r3" />
+  
 </head>
 <body>
-    <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <img src="images/12_lunora_logo_card.jpg?v=2" alt="Lunora Cab logo" class="brand-logo-img" width="78" height="44" />
-        <span>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header id="siteHeader" class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="Lunora Cab Indore Home">
+        <img src="images/brand-emblem.png" alt="Lunora Cab emblem" width="97" height="40" />
+        <span class="brand-wording">
           <strong>LUNORA CAB</strong>
-          <small>NO DRIVER · ONLY OWNER</small>
+          <span>No Driver · Only Owner</span>
         </span>
       </a>
-      <a class="btn btn-primary btn-sm" href="https://wa.me/919926666309?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20a%20cab%20in%20Indore." target="_blank" rel="noopener noreferrer">
-        WhatsApp 99266 66309
-      </a>
-    </div>
-    <div class="top-tabs-bar">
-      <nav class="container top-tabs" aria-label="Category tabs">
-        <a href="index.html" class="">Home</a>
-        <a href="fare.html" class="">Fare</a>
-        <a href="fleet.html" class="">Fleet</a>
-        <a href="packages.html" class="">Packages</a>
-        <a href="book.html" class="tab-gold active">Book Cab</a>
-        <a href="attach-car.html" class="tab-gold ">Attach Cab</a>
-        <a href="payment.html" class="">Pay Online</a>
-        <a href="reviews.html" class="">Reviews</a>
-        <a href="contact.html" class="">Contact</a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="fare.html">Fare</a>
+        <a href="fleet.html">Fleet</a>
+        <a href="packages.html">Packages</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="attach-car.html">Attach Cab</a>
+        <a href="payment.html">Pay</a>
+        <a href="contact.html">Contact</a>
       </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn header-call-mobile" href="tel:+919926666406" aria-label="Call 99266 66406">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <a class="btn btn-primary btn-sm header-book-desktop" href="book.html">
+          Book Cab
+        </a>
+        <button id="menuToggleBtn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section id="customer-form" class="section section-alt">
-      <div class="container" style="max-width:740px;">
-        <div class="section-head">
-          <span class="eyebrow">Online Cab Booking</span>
-          <h2>Customer Booking Form</h2>
-          <p>Apni trip ki detail bhar dein — aapki booking seedhe owner <strong>Gmail (rajindore33@gmail.com)</strong> aur <strong>WhatsApp (99266 66309)</strong> par pahunch jaayegi.</p>
-        </div>
-          <!-- Customer Enquiry / Booking Form -->
-          <div class="form-card" id="customer-form">
-            <span class="tag">For Customers · Booking / Enquiry</span>
-            <h3>Customer Booking Form</h3>
-            <p class="muted small">Fill your trip details to get instant availability &amp; final fare confirmation.</p>
-            <form id="customerForm" class="stack-form">
-              <div class="form-row-2">
-                <label>
-                  Full Name *
-                  <input id="custName" type="text" required placeholder="e.g. Amit Sharma" />
-                </label>
-                <label>
-                  Mobile Number *
-                  <input id="custPhone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit number" />
-                </label>
-              </div>
-              <div class="form-row-2">
-                <label>
-                  Pickup Area *
-                  <input id="custPickup" type="text" required placeholder="e.g. Vijay Nagar / Airport" />
-                </label>
-                <label>
-                  Drop / Destination *
-                  <input id="custDrop" type="text" required placeholder="e.g. Ujjain / Omkareshwar" />
-                </label>
-              </div>
-              <div class="form-row-2">
-                <label>
-                  Preferred Vehicle
-                  <select id="custVehicle">
-                    <option value="Swift Dzire (Sedan)">Swift Dzire (Sedan)</option>
-                    <option value="Maruti Ertiga CNG (7-Seater)">Maruti Ertiga CNG (7-Seater)</option>
-                    <option value="MG Windsor EV (Electric)">MG Windsor EV (Electric)</option>
-                    <option value="Toyota Innova Crysta (7-Seater)">Toyota Innova Crysta (7-Seater)</option>
-                    <option value="Any Available Cab">Any Available Cab</option>
-                  </select>
-                </label>
-                <label>
-                  Travel Date &amp; Time
-                  <input id="custDateTime" type="datetime-local" />
-                </label>
-              </div>
-              <label>
-                Trip Notes (Passengers / Luggage / Return)
-                <textarea id="custNotes" rows="2" placeholder="Optional: Bhasma Aarti pickup, round-trip, wedding decor, etc."></textarea>
-              </label>
-              <button type="submit" class="btn btn-primary btn-block">Send Customer Enquiry on WhatsApp</button>
-              <p id="custFormMsg" class="form-status hidden" role="status"></p>
-            </form>
-          </div>
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="mobileDrawer" class="mobile-drawer hidden" aria-label="Mobile menu">
+    <div class="drawer-head">
+      <strong style="font-family:var(--font-display);color:var(--brand);">Lunora Cab Indore</strong>
+      <button id="drawerCloseBtn" class="icon-btn" type="button" aria-label="Close menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html">Home <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="fare.html">Fare <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="fleet.html">Fleet <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="packages.html">Packages <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="reviews.html">Reviews <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="attach-car.html">Attach Cab <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="payment.html">Pay <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="contact.html">Contact <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="book.html" class="active">Book a Cab <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn btn-wa btn-block" href="https://wa.me/919926666309?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20a%20cab%20in%20Indore." target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp 99266 66309</a>
+      <a class="btn btn-outline btn-block" href="tel:+919926666406"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call 99266 66406</a>
+    </div>
+  </aside>
 
-
-        <p class="muted small" style="margin-top:1rem;">Need instant fare first? <a href="fare.html" style="color:var(--accent);">Open Fare Calculator →</a> &nbsp;|&nbsp; Want to attach your car? <a href="attach-car.html" style="color:var(--gold);">Open Attach Your Car →</a></p>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <span class="eyebrow">Online Cab Booking</span>
+        <h1>Customer Booking Form</h1>
+        <p class="lead">Submit your trip details below — sent directly to owner Gmail (rajindore33@gmail.com) and WhatsApp (99266 66309).</p>
       </div>
     </section>
-
+    <section class="section">
+      <div class="container container-narrow">
+        <div class="card card-pad">
+          <form id="customerForm" class="form-stack">
+            <div class="field-row">
+              <div class="field">
+                <label for="custName">Full Name *</label>
+                <input id="custName" type="text" required placeholder="e.g. Amit Sharma" />
+              </div>
+              <div class="field">
+                <label for="custPhone">Mobile Number *</label>
+                <input id="custPhone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="custPickup">Pickup Location *</label>
+                <input id="custPickup" type="text" required placeholder="e.g. Vijay Nagar / Indore Airport" />
+              </div>
+              <div class="field">
+                <label for="custDrop">Drop / Destination *</label>
+                <input id="custDrop" type="text" required placeholder="e.g. Ujjain / Omkareshwar" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="custVehicle">Preferred Vehicle</label>
+                <select id="custVehicle">
+                  <option value="MG Windsor EV">MG Windsor EV (5-Seater)</option>
+                <option value="Maruti Ertiga CNG">Maruti Ertiga CNG (7-Seater)</option>
+                <option value="Toyota Innova Crysta">Toyota Innova Crysta (7-Seater)</option>
+                <option value="Swift Dzire">Swift Dzire (4-Seater)</option>
+                  <option value="Any Available Cab">Any Available Cab</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="custDateTime">Travel Date &amp; Time</label>
+                <input id="custDateTime" type="datetime-local" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="custNotes">Notes (Passengers / Luggage / Return)</label>
+              <textarea id="custNotes" rows="3" placeholder="Optional: Bhasma Aarti pickup, round trip, wedding flower decor…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Submit Booking Enquiry</button>
+            <p id="custFormMsg" class="form-status hidden" role="status"></p>
+          </form>
+        </div>
+        <p class="muted small" style="margin-top:1rem;text-align:center;">
+          Check fare first? <a href="fare.html" class="text-link">Fare Calculator</a>
+          &nbsp;·&nbsp;
+          Need to pay advance? <a href="payment.html" class="text-link">Pay Online (UPI)</a>
+        </p>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© 2026 Lunora Cab Indore · No Driver · Only Owner</span>
-      <span>Call: <a href="tel:+919926666406">99266 66406</a> · WhatsApp: <a href="https://wa.me/919926666309" target="_blank" rel="noopener noreferrer">99266 66309</a> · <a href="admin.html" rel="nofollow">Owner Portal</a></span>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-brand">
+            <img src="images/brand-emblem.png" alt="Lunora Cab logo" width="82" height="34" />
+            <span>Lunora Cab Indore</span>
+          </a>
+          <p class="small">No Driver · Only Owner. Owner-driven EV, Sedan &amp; 7-Seater cabs for Indore Airport, Ujjain Mahakal, Omkareshwar, weddings &amp; outstation travel.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="fare.html">Fare Calculator</a></li>
+            <li><a href="fleet.html">Real Fleet</a></li>
+            <li><a href="packages.html">Tour Packages</a></li>
+            <li><a href="reviews.html">Google Reviews (5.0★)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Actions</h4>
+          <ul>
+            <li><a href="book.html">Customer Booking Form</a></li>
+            <li><a href="attach-car.html">Attach Your Car</a></li>
+            <li><a href="payment.html">Pay Advance (UPI QR)</a></li>
+            <li><a href="contact.html">Map &amp; Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>24×7 Direct Desk</h4>
+          <ul>
+            <li><a href="tel:+919926666406">Call: 99266 66406</a></li>
+            <li><a href="https://wa.me/919926666309?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20a%20cab%20in%20Indore." target="_blank" rel="noopener noreferrer">WhatsApp: 99266 66309</a></li>
+            <li><a href="mailto:rajindore33@gmail.com">rajindore33@gmail.com</a></li>
+            <li class="small" style="margin-top:0.35rem;">1097, 1st Floor, Sector A-1, Scheme No. 136, Vijay Nagar, Indore, Madhya Pradesh 452010</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Lunora Cab Indore · No Driver · Only Owner</span>
+        <span>
+          <a href="https://www.instagram.com/lunoracab/" target="_blank" rel="noopener noreferrer">@lunoracab</a>
+          &nbsp;·&nbsp;
+          <a href="admin.html" rel="nofollow">Owner Portal</a>
+        </span>
+      </div>
     </div>
   </footer>
 
-  <!-- Lunora Smart Booking Assistant Widget -->
-  <button id="aiChatToggle" class="ai-fab" type="button" aria-expanded="false" aria-controls="aiChatPanel" aria-label="Open Lunora Cab Booking Assistant">
-    Ask Lunora AI
+  <nav class="mobile-cta-bar" aria-label="Quick contact actions">
+    <a class="mobile-cta-call" href="tel:+919926666406"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call</a>
+    <a class="mobile-cta-wa" href="https://wa.me/919926666309?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20a%20cab%20in%20Indore." target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+    <a class="mobile-cta-book" href="book.html"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Book Cab</a>
+  </nav>
+
+  <button id="aiChatToggle" class="ai-trigger" type="button" aria-expanded="false" aria-controls="aiChatPanel">
+    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Ask Lunora
   </button>
 
   <aside id="aiChatPanel" class="ai-panel hidden" aria-label="Lunora Cab Assistant">
@@ -128,14 +211,14 @@
         <strong>Lunora Cab Assistant</strong>
         <small>Instant rates, routes &amp; booking help</small>
       </div>
-      <button id="aiChatClose" type="button" class="ai-close" aria-label="Close assistant">×</button>
+      <button id="aiChatClose" type="button" class="ai-close" aria-label="Close assistant"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
     <div class="ai-chips">
       <button type="button" class="ai-chip" data-q="Ujjain rate kya hai?">Ujjain Rates</button>
-      <button type="button" class="ai-chip" data-q="Omkareshwar rate?">Omkareshwar</button>
-      <button type="button" class="ai-chip" data-q="Wedding EV & Innova Crysta?">Wedding / Innova</button>
-      <button type="button" class="ai-chip" data-q="Address and UPI advance?">Address &amp; UPI</button>
+      <button type="button" class="ai-chip" data-q="MG Windsor EV rate?">Windsor EV</button>
+      <button type="button" class="ai-chip" data-q="Innova Crysta rate?">Innova Crysta</button>
+      <button type="button" class="ai-chip" data-q="UPI advance and address?">UPI &amp; Address</button>
     </div>
     <form id="aiForm" class="ai-form">
       <input id="aiInput" type="text" placeholder="Ask in Hindi or English…" autocomplete="off" />
@@ -143,38 +226,27 @@
     </form>
   </aside>
 
-  <a class="floating-wa" href="https://wa.me/919926666309?text=Hi%20Lunora%20Cab%2C%20I%20want%20to%20book%20a%20cab." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp 99266 66309">
-    WhatsApp 99266 66309
-  </a>
-
-  <!-- Mobile App Bottom Navigation Bar -->
-  <nav class="mobile-app-bar" aria-label="Mobile app navigation">
-    <a href="index.html"><span class="m-icon" aria-hidden="true">🏠</span><span>Home</span></a>
-    <a href="fare.html"><span class="m-icon" aria-hidden="true">🧮</span><span>Fare</span></a>
-    <a href="fleet.html"><span class="m-icon" aria-hidden="true">🚗</span><span>Fleet</span></a>
-    <a href="book.html" class="active"><span class="m-icon" aria-hidden="true">📝</span><span>Book</span></a>
-    <a href="contact.html"><span class="m-icon" aria-hidden="true">₹</span><span>Pay/Contact</span></a>
-  </nav>
-
-  <!-- Install App Guide Modal -->
-  <div id="installModal" class="install-modal hidden" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
-    <div class="install-modal-card">
-      <div class="install-modal-head">
-        <img src="images/icon-192.png" alt="Lunora Cab App Icon" width="48" height="48" />
+  <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <img src="images/icon-192.png" alt="Lunora Cab App Icon" width="44" height="44" />
         <div>
           <strong id="installModalTitle">Install Lunora Cab App</strong>
           <small class="muted">Home screen icon · Fast &amp; offline ready</small>
         </div>
-        <button id="installModalClose" type="button" class="ai-close" aria-label="Close install guide">×</button>
+        <button id="installModalClose" type="button" class="icon-btn" aria-label="Close install guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
-      <div id="installGuideBody" class="install-guide-body">
+      <div class="modal-body">
         <p><strong>Android (Chrome):</strong> Tap the browser menu (<strong>⋮</strong>) → <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
-        <p><strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon (square with arrow ↑) → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</p>
+        <p><strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</p>
       </div>
-      <button id="installModalOk" type="button" class="btn btn-primary btn-block btn-sm">Got it</button>
+      <button id="installModalOk" type="button" class="btn btn-primary btn-block btn-sm" style="margin-top:0.85rem;">Got it</button>
     </div>
   </div>
 
-  <script src="app.js?v=12"></script>
+  <script>window.LUNORA_DATA = {"brand": {"name": "Lunora Cab", "fullName": "Lunora Cab Indore", "tagline": "No Driver · Only Owner", "city": "Indore, Madhya Pradesh", "address": "1097, 1st Floor, Sector A-1, Scheme No. 136, Vijay Nagar, Indore, Madhya Pradesh 452010", "mapsQueryUrl": "https://www.google.com/maps/search/?api=1&query=1097+Sector+A1+Scheme+No+136+Vijay+Nagar+Indore+452010", "mapsEmbedUrl": "https://maps.google.com/maps?q=Scheme%20No%20136%20Vijay%20Nagar%20Indore&t=&z=14&ie=UTF8&iwloc=&output=embed", "googleProfileUrl": "https://www.google.com/search?q=Lunora+Cab+Indore", "instagramHandle": "@lunoracab", "instagramUrl": "https://www.instagram.com/lunoracab/", "siteUrl": "https://lunoracab.com", "rating": "5.0", "reviewCount": "235+", "callPhone": "99266 66406", "callPhoneE164": "+919926666406", "whatsappPhone": "99266 66309", "whatsappDigits": "919926666309", "email": "rajindore33@gmail.com", "upiId": "9926253131@ptaxis", "upiName": "Lunora Cab", "web3FormsEndpoint": "https://api.web3forms.com/submit", "web3FormsKey": "4adcb924-1e39-43f8-ac5b-cb2243faf90e"}, "policies": {"extraKmRate": 12, "standardAdvance": 500, "fullDayAdvance": 2000, "fullDayKm": 250, "hourlyKmPerHr": 12, "outstationMinKm": 200}, "rates": {"ujjain": {"dzire": 3200, "ertiga": 3800, "windsor": 3800, "innova": null}, "omkareshwar": {"dzire": 3200, "ertiga": 4500, "windsor": 4500, "innova": null}, "fullday": {"dzire": 3500, "ertiga": 4500, "windsor": 4500, "innova": 5000}, "hourly": {"dzire": 400, "ertiga": 450, "windsor": 450, "innova": null}, "outstation": {"dzire": 11, "ertiga": 11, "windsor": 16, "innova": 18}}, "trips": [{"id": "ujjain", "label": "Indore → Ujjain (Mahakal Darshan)"}, {"id": "omkareshwar", "label": "Indore → Omkareshwar"}, {"id": "fullday", "label": "Full Day City Booking (250 km)"}, {"id": "hourly", "label": "Local Hourly Rental (12 km/hr)"}, {"id": "outstation", "label": "Outstation MP (200 km+)"}], "fleet": [{"id": "windsor", "name": "MG Windsor EV", "category": "Electric · MP09 Green Plate", "seats": "5-Seater", "image": "images/02_mg_windsor_ev_angle.jpg", "alt": "White MG Windsor EV front angle in Indore", "orientation": "landscape", "highlights": ["Silent AC electric cabin for city, airport & spiritual trips", "Available for flower-decorated wedding entry & birthday EV setups"], "rateLines": [{"label": "Full Day (250 km)", "value": "₹4,500"}, {"label": "Per KM Rate", "value": "₹16/km"}, {"label": "Ujjain / Omkareshwar", "value": "₹3,800 / ₹4,500"}, {"label": "Local Hourly (12 km)", "value": "₹450/hr"}], "waText": "Hi Lunora Cab, I want to book the MG Windsor EV."}, {"id": "ertiga", "name": "Maruti Ertiga CNG", "category": "7-Seater · Safety Camera", "seats": "7-Seater", "image": "images/06_ertiga_cng_side.jpg", "alt": "White Maruti Suzuki Ertiga CNG with Lunora Cab branding", "orientation": "landscape", "highlights": ["In-car safety dashboard camera for family & late-night travel", "Spacious 3-row AC seating for Mahakal, airport & group tours"], "rateLines": [{"label": "Full Day (250 km)", "value": "₹4,500"}, {"label": "Outstation (200 km+)", "value": "₹11/km"}, {"label": "Ujjain / Omkareshwar", "value": "₹3,800 / ₹4,500"}, {"label": "Local Hourly (12 km)", "value": "₹450/hr"}], "waText": "Hi Lunora Cab, I want to book the Maruti Ertiga CNG (7-Seater)."}, {"id": "innova", "name": "Toyota Innova Crysta", "category": "Premium 7-Seater", "seats": "7-Seater", "image": "images/04_innova_crysta_front.jpg", "alt": "White Toyota Innova Crysta exterior in Indore", "orientation": "portrait", "highlights": ["Plush white leatherette seats for VIP guests, weddings & tours", "Long-distance highway comfort with owner-driven punctuality"], "rateLines": [{"label": "Full Day (250 km)", "value": "₹5,000 fixed"}, {"label": "Per KM Rate", "value": "₹18/km"}, {"label": "Booking Advance", "value": "₹2,000"}, {"label": "Ideal For", "value": "VIP / Family / Events"}], "waText": "Hi Lunora Cab, I want to book the Toyota Innova Crysta."}, {"id": "dzire", "name": "Swift Dzire", "category": "Sedan · Value Choice", "seats": "4-Seater", "image": null, "alt": "Swift Dzire sedan booking — real photo coming soon", "orientation": "placeholder", "highlights": ["Reliable compact AC sedan for solo, couple & airport rides", "Real vehicle photo will be uploaded here shortly"], "rateLines": [{"label": "Full Day (250 km)", "value": "₹3,500"}, {"label": "Outstation (200 km+)", "value": "₹11/km"}, {"label": "Ujjain / Omkareshwar", "value": "₹3,200 / ₹3,200"}, {"label": "Local Hourly (12 km)", "value": "₹400/hr"}], "waText": "Hi Lunora Cab, I want to book a Swift Dzire."}], "packages": [{"title": "Mahakaleshwar Bhasma Aarti Special", "eyebrow": "Early Morning Pickup", "description": "1:30–2:00 AM doorstep pickup in Indore with timely drop for Mahakal Darshan & Mahakal Lok.", "price": "₹3,200 (Dzire) · ₹3,800 (Ertiga / Windsor EV)", "waText": "Hi Lunora Cab, I want to book the Mahakaleshwar Bhasma Aarti trip."}, {"title": "Indore – Omkareshwar – Maheshwar Day Trip", "eyebrow": "Heritage & Temple Route", "description": "Complete Narmada Jyotirlinga & Ahilya Fort day tour in a clean, owner-driven AC vehicle.", "price": "Omkareshwar from ₹3,200 · Outstation ₹11–₹18/km", "waText": "Hi Lunora Cab, I want to book the Omkareshwar-Maheshwar day trip."}, {"title": "2-Day Spiritual Circuit (Ujjain + Omkareshwar)", "eyebrow": "Family Round Trip", "description": "Unrushed two-day itinerary covering both Jyotirlingas with dependable luggage & rest stops.", "price": "Custom quote on WhatsApp", "waText": "Hi Lunora Cab, please share rates for the 2-Day Ujjain + Omkareshwar circuit."}, {"title": "Full Day Indore City Booking (250 km)", "eyebrow": "Business · Shopping · Airport", "description": "Meetings, weddings, 56 Dukan, Ranjeet Hanuman Mandir & Indore Airport pickups in one booking.", "price": "₹3,500 Dzire · ₹4,500 Ertiga/EV · ₹5,000 Innova Crysta", "waText": "Hi Lunora Cab, I want to book a Full Day Indore City cab (250 km)."}], "reviews": [{"author": "Bharti Singh thakur", "quote": "Comfort ride", "note": "Google Review · Owner replied"}, {"author": "saikapil neelam", "quote": "Good experience while travelling n good driver", "note": "Google Review · Owner replied"}, {"author": "Purushotham Rao", "quote": "Excellent Service", "note": "Google Review · Owner replied"}, {"author": "syed shadab", "quote": "5-star rating with 5 real trip photos uploaded by the traveller.", "note": "Google Review · Owner replied"}, {"author": "Susmita Todkar", "quote": "5-star rating on Google Business Profile.", "note": "Google Review · Owner replied"}], "nav": [{"href": "index.html", "label": "Home"}, {"href": "fare.html", "label": "Fare"}, {"href": "fleet.html", "label": "Fleet"}, {"href": "packages.html", "label": "Packages"}, {"href": "reviews.html", "label": "Reviews"}, {"href": "attach-car.html", "label": "Attach Cab"}, {"href": "payment.html", "label": "Pay"}, {"href": "contact.html", "label": "Contact"}]};</script>
+  <script src="js/core.js?v=20261231r3"></script>
+  <script src="js/forms.js?v=20261231r3"></script>
+  <script src="js/assistant.js?v=20261231r3"></script>
 </body>
 </html>

@@ -3,181 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookings — Lunora Cab Owner Portal</title>
+  <meta name="description" content="Private owner portal for Lunora Cab Indore" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Bookings Dashboard — Lunora Cab Owner Portal</title>
+  <meta name="theme-color" content="#143a28" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Lunora Cab" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=8" />
-  <link rel="stylesheet" href="admin.css?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/bundle.min.css?v=20261231r3" />
+  
 </head>
-<body class="admin-body">
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="admin.html" class="brand">
-        <img src="images/12_lunora_logo_card.jpg?v=2" alt="Lunora Cab logo" class="brand-logo-img" width="78" height="44" />
-        <span>
-          <strong>OWNER PORTAL</strong>
-          <small>PRIVATE · BOOKINGS</small>
-        </span>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="admin.html" class="brand-mark">
+        <img src="images/brand-emblem.png" alt="Lunora Cab" width="90" height="36" />
+        <span class="brand-wording"><strong>OWNER PORTAL</strong><span>Private · Admin Only</span></span>
       </a>
-      <nav class="admin-nav" aria-label="Owner dashboards">
-        <a href="admin.html">1. Overview</a>
-        <a href="admin-bookings.html" class="active">2. Bookings</a>
-        <a href="admin-cars.html">3. Attached Cars</a>
-        <a href="index.html">Public Site ↗</a>
+      <nav class="admin-tabs" aria-label="Owner dashboards">
+        <a href="admin.html">Overview</a>
+        <a href="admin-bookings.html" class="active">Bookings</a>
+        <a href="admin-cars.html">Attached Cars</a>
+        <a href="index.html">Public Site</a>
       </nav>
     </div>
   </header>
-
-  <main class="container admin-main">
-    <div class="section-head">
-      <span class="eyebrow">Dashboard 2 of 3 · Private Owner View</span>
-      <h2>Customer Bookings Dashboard</h2>
-      <p>Saari customer enquiries &amp; trip bookings sirf owners ke liye. Status update karein ya 1-tap Call / WhatsApp karein.</p>
-    </div>
-
-    <div id="lockBanner" class="lock-banner"></div>
-
-    <div class="toolbar">
-      <div class="toolbar-left">
-        <input id="searchInput" type="search" placeholder="Search name, phone, route…" />
-        <select id="statusFilter">
-          <option value="">All Status</option>
-          <option value="New">New</option>
-          <option value="Confirmed">Confirmed</option>
-          <option value="Completed">Completed</option>
-          <option value="Cancelled">Cancelled</option>
-        </select>
+  <main id="main" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Dashboard 2 of 3 · Private</span>
+        <h1>Customer Bookings</h1>
+        <p class="lead">Filter enquiries, update status, contact riders, or export CSV.</p>
       </div>
-      <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm">Export CSV</button>
-    </div>
-
-    <div id="bookingsContainer">
-      <div class="empty-state">Owner login karke apna live bookings data dekhein, ya upar <strong>Preview Demo Data</strong> dabayein.</div>
+      <div id="lockBanner" class="lock-panel"></div>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input id="searchInput" type="search" placeholder="Search name, phone, route…" />
+          <select id="statusFilter">
+            <option value="">All Status</option><option value="New">New</option><option value="Confirmed">Confirmed</option><option value="Completed">Completed</option><option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm">Export CSV</button>
+      </div>
+      <div id="bookingsContainer"><div class="empty-state">Unlock with your private Owner credentials above, or click <strong>Preview Demo Data</strong>.</div></div>
     </div>
   </main>
-
-  <script src="admin.js?v=1"></script>
+  <script src="js/admin.js?v=20261231r3"></script>
   <script>
-    let allBookings = [];
-    let isDemo = false;
-
-    function badgeClass(s) {
-      const k = String(s || "New").toLowerCase();
-      if (k === "confirmed") return "status-confirmed";
-      if (k === "completed") return "status-completed";
-      if (k === "cancelled") return "status-cancelled";
-      return "status-new";
-    }
-
-    function filteredBookings() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const st = document.getElementById("statusFilter").value.toLowerCase();
-      return allBookings.filter((r) => {
-        if (st && String(r.status || "New").toLowerCase() !== st) return false;
-        if (!q) return true;
-        return [r.name, r.phone, r.pickup, r.drop, r.vehicle, r.notes]
-          .join(" ")
-          .toLowerCase()
-          .includes(q);
-      });
-    }
-
-    function renderBookings() {
-      const rows = filteredBookings();
-      const wrap = document.getElementById("bookingsContainer");
-      if (!rows.length) {
-        wrap.innerHTML = `<div class="empty-state">${allBookings.length ? "Is filter ke liye koi booking nahi mili." : "Abhi koi bookings load nahi hui hain."}</div>`;
-        return;
-      }
-      const trHtml = rows
-        .map((r, idx) => {
-          const st = r.status || "New";
-          return `
-            <tr>
-              <td>${formatDate(r.timestamp)}</td>
-              <td><strong>${esc(r.name)}</strong><br/><span class="muted">${esc(r.phone)}</span></td>
-              <td>${esc(r.pickup)} → <strong>${esc(r.drop)}</strong><br/><span class="muted">${esc(r.travelDateTime || "Flexible")}</span></td>
-              <td>${esc(r.vehicle)}<br/><span class="muted small">${esc(r.notes || "—")}</span></td>
-              <td><span class="status-pill ${badgeClass(st)}">${esc(st)}</span></td>
-              <td>
-                <div class="row-actions">
-                  <select class="status-select" data-row="${esc(r.rowIndex || "")}" data-idx="${idx}">
-                    ${["New", "Confirmed", "Completed", "Cancelled"]
-                      .map((opt) => `<option value="${opt}" ${opt === st ? "selected" : ""}>${opt}</option>`)
-                      .join("")}
-                  </select>
-                  <a href="tel:${safeTel(r.phone)}">Call</a>
-                  <a href="${safeWa(r.phone, `Namaste ${r.name}, Lunora Cab Indore se aapki booking (${r.pickup} to ${r.drop}) ke baare mein baat kar rahe hain.`)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      wrap.innerHTML = `
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Time</th>
-                <th>Customer</th>
-                <th>Route &amp; Date</th>
-                <th>Vehicle &amp; Notes</th>
-                <th>Status</th>
-                <th>Owner Actions</th>
-              </tr>
-            </thead>
-            <tbody>${trHtml}</tbody>
-          </table>
-        </div>
-      `;
-
-      wrap.querySelectorAll(".status-select").forEach((sel) => {
-        sel.addEventListener("change", async () => {
-          const rowIndex = Number(sel.dataset.row);
-          const item = rows[Number(sel.dataset.idx)];
-          const next = sel.value;
-          try {
-            if (!isDemo && rowIndex >= 2) {
-              await updateOwnerStatus("bookings", rowIndex, next);
-            }
-            item.status = next;
-            renderBookings();
-          } catch (err) {
-            alert("Update failed: " + err.message);
-          }
-        });
-      });
-    }
-
-    async function loadBookings() {
-      try {
-        const res = await fetchOwnerRecords("bookings");
-        if (res.unconfigured) return;
-        allBookings = res.records;
-        isDemo = res.demo;
-        renderBookings();
-      } catch (err) {
-        document.getElementById("bookingsContainer").innerHTML =
-          `<div class="empty-state" style="border-color:#ff6b6b;color:#ffb3b3;">Error: ${esc(err.message)}</div>`;
-      }
-    }
-
-    document.getElementById("searchInput").addEventListener("input", renderBookings);
-    document.getElementById("statusFilter").addEventListener("change", renderBookings);
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const rows = filteredBookings();
-      if (!rows.length) return alert("Export ke liye koi record nahi hai.");
-      exportCsv(
-        "lunora-bookings.csv",
-        ["Timestamp", "Name", "Phone", "Pickup", "Drop", "Vehicle", "Travel DateTime", "Notes", "Status"],
-        rows.map((r) => [r.timestamp, r.name, r.phone, r.pickup, r.drop, r.vehicle, r.travelDateTime, r.notes, r.status])
-      );
-    });
-
-    renderLockBanner("lockBanner", loadBookings);
-    loadBookings();
-  </script>
+    let allBookings = [], isDemo = false;
+    function badge(s){const k=String(s||"New").toLowerCase();return k==="confirmed"?"status-confirmed":k==="completed"?"status-completed":k==="cancelled"?"status-cancelled":"status-new";}
+    function filt(){const q=document.getElementById("searchInput").value.trim().toLowerCase(),st=document.getElementById("statusFilter").value.toLowerCase();return allBookings.filter(r=>(!st||String(r.status||"New").toLowerCase()===st)&&(!q||[r.name,r.phone,r.pickup,r.drop,r.vehicle,r.notes].join(" ").toLowerCase().includes(q)));}
+    function render(){const rows=filt(),w=document.getElementById("bookingsContainer");if(!rows.length){w.innerHTML=`<div class="empty-state">${allBookings.length?"No matching bookings.":"No bookings loaded yet."}</div>`;return;}
+      w.innerHTML=`<div class="table-scroll"><table class="rate-sheet"><thead><tr><th>Time</th><th>Customer</th><th>Route &amp; Date</th><th>Vehicle</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map((r,i)=>{const st=r.status||"New";return`<tr><td>${formatDate(r.timestamp)}</td><td><strong>${esc(r.name)}</strong><br/><span class="muted small">${esc(r.phone)}</span></td><td>${esc(r.pickup)} → <strong>${esc(r.drop)}</strong><br/><span class="muted small">${esc(r.travelDateTime||"Flexible")}</span></td><td>${esc(r.vehicle)}<br/><span class="muted small">${esc(r.notes||"—")}</span></td><td><span class="status-pill ${badge(st)}">${esc(st)}</span></td><td><div class="row-actions"><select data-row="${esc(r.rowIndex||"")}" data-idx="${i}">${["New","Confirmed","Completed","Cancelled"].map(o=>`<option value="${o}" ${o===st?"selected":""}>${o}</option>`).join("")}</select><a href="tel:${safeTel(r.phone)}">Call</a><a href="${safeWa(r.phone,`Namaste ${r.name}, regarding your Lunora Cab booking.`)}" target="_blank" rel="noopener noreferrer">WA</a></div></td></tr>`;}).join("")}</tbody></table></div>`;
+      w.querySelectorAll("select").forEach(sel=>sel.addEventListener("change",async()=>{const ri=Number(sel.dataset.row),item=rows[Number(sel.dataset.idx)];try{if(!isDemo&&ri>=2)await updateOwnerStatus("bookings",ri,sel.value);item.status=sel.value;render();}catch(e){alert("Update failed: "+e.message);}}));}
+    async function load(){try{const res=await fetchOwnerRecords("bookings");if(res.unconfigured)return;allBookings=res.records;isDemo=res.demo;render();}catch(e){document.getElementById("bookingsContainer").innerHTML=`<div class="empty-state">${esc(e.message)}</div>`;}}
+    document.getElementById("searchInput").addEventListener("input",render);document.getElementById("statusFilter").addEventListener("change",render);
+    document.getElementById("exportCsvBtn").addEventListener("click",()=>{const rows=filt();if(!rows.length)return alert("Nothing to export.");exportCsv("lunora-bookings.csv",["Timestamp","Name","Phone","Pickup","Drop","Vehicle","Travel DateTime","Notes","Status"],rows.map(r=>[r.timestamp,r.name,r.phone,r.pickup,r.drop,r.vehicle,r.travelDateTime,r.notes,r.status]));});
+    renderLockBanner("lockBanner",load);load();</script>
 </body>
 </html>
