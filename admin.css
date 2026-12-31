@@ -1,0 +1,241 @@
+/* Shared styling for Lunora Cab Private Owner Dashboards */
+.admin-body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.admin-nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.admin-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.admin-nav a.active,
+.admin-nav a:hover {
+  color: var(--accent-dark);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.admin-main { padding: 1.75rem 0 4rem; }
+.lock-banner {
+  background: var(--card);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.lock-banner.connected {
+  border-color: var(--accent);
+  background: rgba(108, 227, 135, 0.08);
+}
+.lock-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+.lock-head strong { color: var(--gold); font-size: 0.96rem; }
+.lock-banner.connected .lock-head strong { color: var(--accent); }
+.lock-form {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr auto auto;
+  gap: 0.6rem;
+  align-items: center;
+}
+.lock-form input { padding: 0.55rem 0.75rem; font-size: 0.88rem; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+}
+.kpi-card span { display: block; color: var(--muted); font-size: 0.8rem; }
+.kpi-card strong { display: block; font-size: 1.85rem; color: var(--accent); margin-top: 0.25rem; }
+.kpi-card.gold strong { color: var(--gold); }
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.dash-tile {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.dash-tile.gold { border-color: rgba(245, 205, 100, 0.55); }
+.dash-tile h3 { margin: 0; font-size: 1.1rem; }
+.dash-tile p { margin: 0; color: var(--muted); font-size: 0.88rem; flex: 1; }
+
+.toolbar {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.toolbar-left { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.toolbar input, .toolbar select {
+  width: auto;
+  min-width: 170px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.table-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+  font-size: 0.88rem;
+}
+.data-table th,
+.data-table td {
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.data-table th {
+  background: var(--bg-alt);
+  color: var(--gold);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.data-table tr:last-child td { border-bottom: none; }
+
+.status-pill {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.status-new, .status-pending { background: rgba(245, 205, 100, 0.15); color: var(--gold); border-color: rgba(245, 205, 100, 0.45); }
+.status-confirmed, .status-approved { background: rgba(108, 227, 135, 0.15); color: var(--accent); border-color: rgba(108, 227, 135, 0.45); }
+.status-completed { background: rgba(120, 190, 255, 0.15); color: #9ad1ff; border-color: rgba(120, 190, 255, 0.45); }
+.status-cancelled, .status-rejected { background: rgba(255, 107, 107, 0.15); color: #ffb3b3; border-color: rgba(255, 107, 107, 0.45); }
+
+.status-select {
+  width: auto;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.78rem;
+  border-radius: 7px;
+  background: var(--bg);
+}
+.row-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+.row-actions a {
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.24rem 0.52rem;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.partner-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.partner-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.partner-top h3 { margin: 0; font-size: 1.05rem; }
+.partner-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.75rem; font-size: 0.85rem; color: var(--muted); }
+.partner-meta strong { color: var(--text); }
+.partner-photos { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.partner-photos a {
+  font-size: 0.78rem;
+  color: var(--gold);
+  border: 1px solid rgba(245, 205, 100, 0.4);
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 0.32rem 0.6rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+.partner-photos img {
+  width: 78px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.empty-state {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--muted);
+}
+.demo-badge {
+  display: inline-block;
+  background: rgba(245, 205, 100, 0.16);
+  color: var(--gold);
+  border: 1px solid rgba(245, 205, 100, 0.5);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.rate-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.rate-table th, .rate-table td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); text-align: left; }
+.rate-table th { color: var(--gold); }
+
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .dash-grid, .cars-grid { grid-template-columns: 1fr; }
+  .lock-form { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .partner-meta { grid-template-columns: 1fr; }
+}
