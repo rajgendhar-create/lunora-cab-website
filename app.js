@@ -1,6 +1,7 @@
-const WHATSAPP_NUMBER = "919926666406";
+const WHATSAPP_NUMBER = "919926666309";
 const OWNER_EMAIL = "rajindore33@gmail.com";
-const OWNER_GMAIL_ENDPOINT = "https://formsubmit.co/ajax/rajindore33@gmail.com";
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_KEY = "4adcb924-1e39-43f8-ac5b-cb2243faf90e";
 
 const RATES = {
   ujjain: { dzire: 3200, ertiga: 3800, windsor: 3800, innova: null },
@@ -74,7 +75,7 @@ function updateFare() {
   let qtyNote = "";
   if (base === null) {
     fareText = "Custom Quote";
-    fareNote.textContent = "Toyota Innova Crysta fare is shared instantly on Call / WhatsApp (99266 66406).";
+    fareNote.textContent = "Toyota Innova Crysta fare is shared instantly on Call (99266 66406) / WhatsApp (99266 66309).";
   } else if (trip === "hourly") {
     const hrs = Math.min(24, Math.max(1, Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 4));
     fareText = `₹${(base * hrs).toLocaleString("en-IN")}`;
@@ -152,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function replyFor(rawText) {
     const q = rawText.toLowerCase();
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Lunora Cab, " + rawText)}`;
-    const waLink = `<a href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp 99266 66406</a>`;
+    const waLink = `<a href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp 99266 66309</a>`;
 
     if (/(ujjain|mahakal|bhasma)/.test(q)) {
       return `Indore → Ujjain (Mahakal Darshan) rates:\n• Swift Dzire: ₹3,200\n• Ertiga CNG (7-Seater): ₹3,800\n• MG Windsor EV: ₹3,800\n• Innova Crysta: Custom quote\n\nNO DRIVER · ONLY OWNER (early 1:30–2:00 AM Bhasma Aarti pickup available). Confirm toll/parking & book: ${waLink}`;
@@ -284,18 +285,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function sendToOwnerGmail(subject, fields) {
     const fd = new FormData();
-    fd.append("_subject", subject);
-    fd.append("_template", "table");
-    fd.append("_captcha", "false");
-    fd.append("_honey", "");
+    fd.append("access_key", WEB3FORMS_KEY);
+    fd.append("from_name", "Lunora Cab Website");
+    fd.append("subject", subject);
+    fd.append("botcheck", "");
     Object.entries(fields).forEach(([k, v]) => fd.append(k, String(v ?? "")));
-    const res = await fetch(OWNER_GMAIL_ENDPOINT, {
+    const res = await fetch(WEB3FORMS_ENDPOINT, {
       method: "POST",
-      headers: { Accept: "application/json" },
       body: fd,
     });
     const data = await res.json().catch(() => ({}));
-    return { ok: res.ok && String(data.success) !== "false", message: data.message || "" };
+    return { ok: res.ok && Boolean(data.success), message: data.message || "" };
   }
 
   function setFormStatus(el, html, isWarn = false) {
@@ -358,7 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
       window.open(waUrl, "_blank", "noopener,noreferrer");
       setFormStatus(
         statusEl,
-        `${gmailNote}<br/><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:underline;">📲 WhatsApp (99266 66406) →</a> &nbsp;|&nbsp; <a href="${mailUrl}" style="color:var(--accent);font-weight:800;text-decoration:underline;">✉️ Gmail (${OWNER_EMAIL}) →</a>`
+        `${gmailNote}<br/><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:underline;">📲 WhatsApp (99266 66309) →</a> &nbsp;|&nbsp; <a href="${mailUrl}" style="color:var(--accent);font-weight:800;text-decoration:underline;">✉️ Gmail (${OWNER_EMAIL}) →</a>`
       );
     });
   }
@@ -417,7 +417,7 @@ document.addEventListener("DOMContentLoaded", () => {
       window.open(waUrl, "_blank", "noopener,noreferrer");
       setFormStatus(
         statusEl,
-        `${gmailNote}<br/><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:underline;">📲 WhatsApp (99266 66406) →</a> &nbsp;|&nbsp; <a href="${mailUrl}" style="color:var(--accent);font-weight:800;text-decoration:underline;">✉️ Gmail (${OWNER_EMAIL}) →</a>`
+        `${gmailNote}<br/><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800;text-decoration:underline;">📲 WhatsApp (99266 66309) →</a> &nbsp;|&nbsp; <a href="${mailUrl}" style="color:var(--accent);font-weight:800;text-decoration:underline;">✉️ Gmail (${OWNER_EMAIL}) →</a>`
       );
     });
   }
