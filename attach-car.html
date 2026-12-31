@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>गाड़ी अटैच करें (Car Owner Registration) — Lunora Cab Indore</title>
+  <meta name="description" content="Lunora Cab Indore के साथ अपनी कार जोड़ें — नाम, मोबाइल नंबर, गाड़ी की डिटेल और फ़ोटो अपलोड करें।" />
+  <meta name="theme-color" content="#071410" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <style>
+    .attach-wrap { max-width: 720px; margin: 0 auto; }
+    .upload-box {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      background: var(--bg);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+    .upload-box:hover { border-color: var(--gold); }
+    .upload-box input[type="file"] { display: none; }
+    .upload-preview {
+      margin-top: 0.75rem;
+      display: flex;
+      gap: 0.65rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .upload-preview img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+    }
+    .cloud-note {
+      background: rgba(245, 205, 100, 0.1);
+      border: 1px solid rgba(245, 205, 100, 0.45);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .cloud-note strong { color: var(--gold); }
+    .status-err {
+      background: rgba(255, 107, 107, 0.14);
+      border-color: #ff6b6b;
+      color: #ffb3b3;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="images/12_lunora_logo_card.jpg?v=2" alt="Lunora Cab logo" class="brand-logo-img" width="78" height="44" />
+        <span>
+          <strong>LUNORA CAB</strong>
+          <small>PARTNER REGISTRATION</small>
+        </span>
+      </a>
+      <a class="btn btn-outline btn-sm" href="index.html">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container attach-wrap">
+      <div class="section-head">
+        <span class="eyebrow">Car Owner / Driver Registration</span>
+        <h2>अपनी गाड़ी Lunora Cab में अटैच करें</h2>
+        <p>अपना <strong>नाम, मोबाइल नंबर, गाड़ी की जानकारी और फ़ोटो</strong> यहाँ भरें। आपका डेटा सुरक्षित रूप से सीधे Lunora Cab ओनर के पास पहुँचता है।</p>
+      </div>
+
+      <div id="cloudNotice" class="cloud-note">
+        <strong>नोट:</strong> फ़िलहाल क्लाउड डेटाबेस (Google Sheet / Firebase) लिंक होना बाकी है, इसलिए सबमिट करने पर आपकी जानकारी <strong>WhatsApp (99266 66406)</strong> पर तुरंत भेजने के लिए तैयार हो जाएगी — उसी चैट में अपनी चुनी हुई फ़ोटो भेज दें। क्लाउड लिंक जुड़ते ही सभी डेटा अपने-आप सेव होने लगेगा।
+      </div>
+
+      <div class="form-card form-card-gold">
+        <form id="driverRegForm" class="stack-form">
+          <div class="form-row-2">
+            <label>
+              ओनर / ड्राइवर का नाम *
+              <input id="dName" type="text" required placeholder="जैसे: राजेश वर्मा" />
+            </label>
+            <label>
+              मोबाइल नंबर *
+              <input id="dPhone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10 अंकों का नंबर" />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label>
+              गाड़ी का मॉडल और साल *
+              <input id="dModel" type="text" required placeholder="जैसे: Ertiga CNG 2024" />
+            </label>
+            <label>
+              गाड़ी नंबर *
+              <input id="dNumber" type="text" required placeholder="जैसे: MP09 AB 1234" />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label>
+              फ्यूल टाइप
+              <select id="dFuel">
+                <option value="EV / Electric">EV / Electric</option>
+                <option value="CNG">CNG</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Petrol">Petrol</option>
+              </select>
+            </label>
+            <label>
+              उपलब्धता (Availability)
+              <select id="dAvail">
+                <option value="Full Time">Full Time</option>
+                <option value="Part Time / Weekends">Part Time / Weekends</option>
+                <option value="Wedding & Events Only">Wedding &amp; Events Only</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label>
+              शहर / एरिया
+              <input id="dCity" type="text" value="Indore" placeholder="Indore" />
+            </label>
+            <label>
+              नोट्स (ऑप्शनल)
+              <input id="dNotes" type="text" placeholder="AC, कमर्शियल प्लेट, सीट कवर आदि" />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label>
+              अपनी फ़ोटो (Owner / Driver Photo) *
+              <div class="upload-box" id="ownerPhotoBox">
+                <input id="ownerPhotoInput" type="file" accept="image/*" capture="user" />
+                <span>📷 फ़ोटो चुनने के लिए टैप करें</span>
+                <div id="ownerPhotoPreview" class="upload-preview"></div>
+              </div>
+            </label>
+            <label>
+              गाड़ी की फ़ोटो (Car Photo) *
+              <div class="upload-box" id="carPhotoBox">
+                <input id="carPhotoInput" type="file" accept="image/*" />
+                <span>🚗 गाड़ी की फ़ोटो चुनें</span>
+                <div id="carPhotoPreview" class="upload-preview"></div>
+              </div>
+            </label>
+          </div>
+
+          <button id="dSubmitBtn" type="submit" class="btn btn-gold btn-block">सबमिट करें (Save &amp; Send)</button>
+          <p id="dStatus" class="form-status hidden" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Lunora Cab Indore · Partner Fleet</span>
+      <span>Booking &amp; Support: <a href="tel:+919926666406">99266 66406</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Paste your deployed Google Apps Script Web App URL here to enable automatic private Google Sheet + Google Drive saving.
+    // Leave empty until deployed — form will hand off neatly to owner WhatsApp (99266 66406) instead of faking a save.
+    const LUNORA_CLOUD_ENDPOINT = "";
+    const WHATSAPP_NUMBER = "919926666406";
+
+    if (LUNORA_CLOUD_ENDPOINT) {
+      const notice = document.getElementById("cloudNotice");
+      if (notice) notice.classList.add("hidden");
+    }
+
+    function compressImage(file, maxSide = 1024, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("File read failed"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image"));
+          img.onload = () => {
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const photos = { owner: "", car: "" };
+
+    function bindPhoto(inputId, previewId, key) {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      input.addEventListener("change", async () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImage(file);
+          photos[key] = dataUrl;
+          preview.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = dataUrl;
+          img.alt = key === "owner" ? "Owner photo preview" : "Car photo preview";
+          preview.appendChild(img);
+        } catch {
+          photos[key] = "";
+          preview.textContent = "फ़ोटो लोड नहीं हुई — कृपया दोबारा चुनें।";
+        }
+      });
+    }
+
+    bindPhoto("ownerPhotoInput", "ownerPhotoPreview", "owner");
+    bindPhoto("carPhotoInput", "carPhotoPreview", "car");
+
+    function showStatus(msg, isError = false) {
+      const el = document.getElementById("dStatus");
+      el.textContent = msg;
+      el.classList.remove("hidden", "status-err");
+      if (isError) el.classList.add("status-err");
+    }
+
+    document.getElementById("driverRegForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("dName").value.trim(),
+        phone: document.getElementById("dPhone").value.trim(),
+        model: document.getElementById("dModel").value.trim(),
+        carNumber: document.getElementById("dNumber").value.trim().toUpperCase(),
+        fuel: document.getElementById("dFuel").value,
+        availability: document.getElementById("dAvail").value,
+        city: document.getElementById("dCity").value.trim() || "Indore",
+        notes: document.getElementById("dNotes").value.trim(),
+        ownerPhotoBase64: photos.owner,
+        carPhotoBase64: photos.car,
+        submittedAt: new Date().toISOString(),
+      };
+
+      const btn = document.getElementById("dSubmitBtn");
+      btn.disabled = true;
+
+      try {
+        if (LUNORA_CLOUD_ENDPOINT) {
+          showStatus("डेटा और फ़ोटो सुरक्षित रूप से सेव हो रहे हैं...");
+          const res = await fetch(LUNORA_CLOUD_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.ok === false) {
+            throw new Error(data.error || "Upload failed");
+          }
+          showStatus("✅ धन्यवाद! आपका नाम, नंबर, गाड़ी की जानकारी और फ़ोटो Lunora Cab के पास सेव हो गई हैं।");
+          e.target.reset();
+          document.getElementById("ownerPhotoPreview").innerHTML = "";
+          document.getElementById("carPhotoPreview").innerHTML = "";
+          photos.owner = "";
+          photos.car = "";
+        } else {
+          const msg =
+            `NEW CAR OWNER REGISTRATION — Lunora Cab\n` +
+            `• Name: ${payload.name}\n` +
+            `• Mobile: ${payload.phone}\n` +
+            `• Car Model: ${payload.model}\n` +
+            `• Vehicle No.: ${payload.carNumber}\n` +
+            `• Fuel: ${payload.fuel}\n` +
+            `• Availability: ${payload.availability}\n` +
+            `• City: ${payload.city}\n` +
+            `• Notes: ${payload.notes || "—"}\n\n` +
+            `(Attaching Owner Photo & Car Photo in this chat next)`;
+          window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+          showStatus("WhatsApp खुल गया है! कृपया अभी अपनी फ़ोटो और गाड़ी की फ़ोटो उसी चैट में भेज दें। (ऑटो-सेव चालू करने के लिए Google Sheet Web App URL जोड़ें।)");
+        }
+      } catch (err) {
+        showStatus("अपलोड में समस्या आई: " + err.message + " — कृपया WhatsApp 99266 66406 पर भेज दें।", true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
