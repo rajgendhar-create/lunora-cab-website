@@ -156,26 +156,69 @@ document.addEventListener("DOMContentLoaded", () => {
     const q = rawText.toLowerCase();
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Lunora Cab, " + rawText)}`;
     const waLink = `<a href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp 99266 66309</a>`;
+    const pg = (href, label) => `<a href="${href}">${label}</a>`;
 
-    if (/(ujjain|mahakal|bhasma)/.test(q)) {
-      return `Indore → Ujjain (Mahakal Darshan) rates:\n• Swift Dzire: ₹3,200\n• Ertiga CNG (7-Seater): ₹3,800\n• MG Windsor EV: ₹3,800\n• Innova Crysta: Custom quote\n\nNO DRIVER · ONLY OWNER (early 1:30–2:00 AM Bhasma Aarti pickup available). Confirm toll/parking & book: ${waLink}`;
+    // 1. Specific vehicle queries
+    if (/(innova|crysta|इन्नोवा|क्रिस्टा)/.test(q) && !/(dzire|ertiga|windsor|all|sab|list|chart)/.test(q)) {
+      return `<strong>Toyota Innova Crysta (7-Seater):</strong>\n• Per KM Rate: <strong>₹18/km</strong>\n• Full Day Booking: <strong>₹5,000 fixed</strong> (250 km · ₹2,000 advance)\n• Plush white seat covers — best for VIP, weddings & family tours\n\nSee photos: ${pg("fleet.html", "Fleet Page")} · Book: ${waLink}`;
     }
-    if (/(omkar|maheshwar|mandu|outstation|km)/.test(q)) {
-      return `Indore → Omkareshwar rates:\n• Swift Dzire: ₹3,200\n• Ertiga CNG / MG Windsor EV: ₹4,500\n• MG Windsor EV per km: ₹16/km (Full Day ₹4,500)\n• Toyota Innova Crysta: ₹18/km (Full Day ₹5,000 fixed)\n• Outstation MP (Dzire/Ertiga 200 km+): ₹11/km base rate\n• Extra km (beyond package limit): ₹12/km\n\nBook or check exact round-trip quote: ${waLink}`;
+    if (/(windsor|ev\b|electric|विंडसर|इलेक्ट्रिक)/.test(q) && !/(dzire|ertiga|innova|wedding|shaadi|shadi|dulha|birthday|bday|all|sab|list|chart)/.test(q)) {
+      return `<strong>MG Windsor EV (MP09 Green Plate):</strong>\n• Per Day / Full Day (250 km): <strong>₹4,500</strong> (₹2,000 advance)\n• Per KM Rate: <strong>₹16/km</strong>\n• Ujjain: <strong>₹3,800</strong> · Omkareshwar: <strong>₹4,500</strong>\n• Local Hourly: <strong>₹450/hr</strong> (12 km) · Extra <strong>₹12/km</strong>\n• Silent AC cabin, Wedding & Birthday EV setups available\n\nPhotos: ${pg("fleet.html", "Fleet Page")} · Book: ${waLink}`;
     }
-    if (/(local|hourly|full day|fullday|airport|city)/.test(q)) {
-      return `Indore Local & Airport:\n• Swift Dzire: ₹400/hr (12 km) · Full Day ₹3,500 (250 km)\n• Ertiga CNG: ₹450/hr (12 km) · Full Day ₹4,500 (250 km)\n• MG Windsor EV: ₹450/hr (12 km) · Full Day ₹4,500 · ₹16/km\n• Toyota Innova Crysta: Full Day ₹5,000 fixed · ₹18/km\n• Extra km: ₹12/km beyond included limit\n• Full Day booking advance: ₹2,000\n• 24×7 Indore Airport pickup & drop\n\nCheck live availability: ${waLink}`;
+    if (/(ertiga|अर्टिगा|7 ?seater|seven seater)/.test(q) && !/(dzire|windsor|innova|all|sab|list|chart)/.test(q)) {
+      return `<strong>Maruti Ertiga CNG (7-Seater · In-Car Safety Camera):</strong>\n• Ujjain: <strong>₹3,800</strong> · Omkareshwar: <strong>₹4,500</strong>\n• Full Day (250 km): <strong>₹4,500</strong> (₹2,000 advance)\n• Local Hourly: <strong>₹450/hr</strong> (12 km) · Extra <strong>₹12/km</strong>\n• Outstation (200 km+): <strong>₹11/km</strong>\n\nPhotos: ${pg("fleet.html", "Fleet Page")} · Book: ${waLink}`;
     }
-    if (/(wedding|shaadi|shadi|dulha|birthday|bday|surprise|innova|crysta)/.test(q)) {
-      return `Special Occasions & Premium Fleet:\n• Wedding / Dulha Car: Flower-decorated MG Windsor EV\n• Birthday Boot Surprise: MP09 Green-plate EV\n• Toyota Innova Crysta (7-Seater): ₹18/km · Full Day ₹5,000 fixed\n\nBook now: ${waLink}`;
+    if (/(dzire|desire|swift|डिज़ायर|स्विफ्ट|sedan)/.test(q) && !/(ertiga|windsor|innova|all|sab|list|chart)/.test(q)) {
+      return `<strong>Swift Dzire (Sedan · 4 Seats):</strong>\n• Ujjain: <strong>₹3,200</strong> · Omkareshwar: <strong>₹3,200</strong>\n• Full Day (250 km): <strong>₹3,500</strong> (₹2,000 advance)\n• Local Hourly: <strong>₹400/hr</strong> (12 km) · Extra <strong>₹12/km</strong>\n• Outstation (200 km+): <strong>₹11/km</strong>\n\nCalculate: ${pg("fare.html", "Fare Calculator")} · Book: ${waLink}`;
     }
-    if (/(upi|pay|advance|qr|address|location|pata|kahan|where)/.test(q)) {
-      return `Address:\n1097, 1st floor, sector-A-1, scheme no. 136, Vijay Nagar, Indore, Madhya Pradesh 452010\n\nUPI Advance: ₹500 standard trip / ₹2,000 Full Day booking (9926253131@ptaxis — Lunora Cab, Paytm/All UPI). Please confirm cab availability first on ${waLink}.`;
+
+    // 2. Ujjain / Mahakal / Bhasma Aarti
+    if (/(ujjain|mahakal|bhasma|उज्जैन|महाकाल|भस्म)/.test(q)) {
+      return `<strong>Indore → Ujjain (Mahakal Darshan):</strong>\n• Swift Dzire: <strong>₹3,200</strong>\n• Ertiga CNG (7-Seater): <strong>₹3,800</strong>\n• MG Windsor EV: <strong>₹3,800</strong>\n• Toyota Innova Crysta: <strong>₹18/km</strong> · Full Day <strong>₹5,000 fixed</strong>\n\nNO DRIVER · ONLY OWNER (early 1:30–2:00 AM Bhasma Aarti pickup available). Toll/parking confirm karein: ${waLink}`;
     }
-    if (/(review|rating|trust|safe|camera|owner|driver)/.test(q)) {
-      return `Lunora Cab Indore is rated 5.0★ across 235+ Google Reviews!\n• NO DRIVER · ONLY OWNER drives personally\n• In-car safety camera in Ertiga CNG\n• Clean, verified real MP09 fleet\n\nBook safely on ${waLink}.`;
+
+    // 3. Omkareshwar / Maheshwar / Mandu / 2-day circuit / Outstation
+    if (/(omkar|maheshwar|mandu|circuit|jyotirling|outstation|ओंकारेश्वर|महेश्वर|मांडू|आउटस्टेशन)/.test(q)) {
+      return `<strong>Omkareshwar &amp; Outstation MP Tours:</strong>\n• Indore → Omkareshwar: Dzire <strong>₹3,200</strong> · Ertiga / Windsor EV <strong>₹4,500</strong>\n• Outstation (200 km+): Dzire / Ertiga <strong>₹11/km</strong> · Windsor EV <strong>₹16/km</strong> · Innova Crysta <strong>₹18/km</strong>\n• 2-Day Spiritual Circuit (Ujjain + Omkareshwar): Custom quote\n\nPackages: ${pg("packages.html", "Tour Packages")} · Book: ${waLink}`;
     }
-    return `Namaste! I can help with Indore Cab rates (Ujjain from ₹3,200, Omkareshwar from ₹3,200, Full Day from ₹3,500 for 250 km, extra ₹12/km, ₹11/km outstation), MG Windsor EV, Toyota Innova Crysta, Ertiga CNG, wedding/birthday EV bookings, or address.\n\nFor instant confirmation, tap ${waLink} or call 99266 66406.`;
+
+    // 4. Local / Hourly / Full Day / Airport
+    if (/(local|hourly|full ?day|airport|city|घंटा|लोकल|एयरपोर्ट|फुल ?डे)/.test(q)) {
+      return `<strong>Indore Local, Full Day &amp; Airport (24×7):</strong>\n• Swift Dzire: <strong>₹400/hr</strong> (12 km) · Full Day <strong>₹3,500</strong> (250 km)\n• Ertiga CNG: <strong>₹450/hr</strong> (12 km) · Full Day <strong>₹4,500</strong> (250 km)\n• MG Windsor EV: <strong>₹450/hr</strong> (12 km) · Full Day <strong>₹4,500</strong> (250 km) · <strong>₹16/km</strong>\n• Innova Crysta: Full Day <strong>₹5,000 fixed</strong> (250 km) · <strong>₹18/km</strong>\n• Extra km: <strong>₹12/km</strong> · Full Day advance: <strong>₹2,000</strong>\n\nEstimate: ${pg("fare.html", "Fare Calculator")} · ${waLink}`;
+    }
+
+    // 5. Wedding / Birthday / Special Occasions
+    if (/(wedding|shaadi|shadi|dulha|birthday|bday|surprise|शादी|दूल्हा|बर्थडे|सरप्राइज़)/.test(q)) {
+      return `<strong>Special Occasions — Lunora Cab Indore:</strong>\n• Wedding / Dulha Car: Flower-decorated <strong>MG Windsor EV</strong> (silent royal entry)\n• Birthday Boot Surprise: Late-night safe MP09 Green-plate EV setup\n• VIP / Family Fleet: <strong>Toyota Innova Crysta</strong> (₹18/km · Full Day ₹5,000 fixed)\n\nSee real setups: ${pg("fleet.html", "Fleet & Occasions")} · Book: ${waLink}`;
+    }
+
+    // 6. Attach Your Car / Partner Fleet
+    if (/(attach|partner|register|apni gadi|gaadi jod|car jod|driver job|अटैच|पार्टनर|जोड़ना)/.test(q)) {
+      return `<strong>Attach Your Car With Lunora Cab:</strong>\nApna naam, mobile, gaadi model, MP09 number aur <strong>Owner + Car photo</strong> yahan upload karein — data sirf owner ke private Gmail aur WhatsApp par jaata hai:\n\n→ ${pg("attach-car.html", "Open Attach Car Page")} · ${waLink}`;
+    }
+
+    // 7. UPI / Advance / Payment / QR / Address
+    if (/(upi|pay|advance|qr|address|location|pata|kahan|where|scheme|vijay nagar|पता|कहाँ|पेमेंट|एडवांस)/.test(q)) {
+      return `<strong>Address &amp; Payment:</strong>\n1097, 1st floor, sector-A-1, scheme no. 136, Vijay Nagar, Indore, MP 452010\n\n• UPI ID: <strong>9926253131@ptaxis</strong> (Lunora Cab · Paytm / All UPI)\n• Booking Advance: <strong>₹500</strong> standard · <strong>₹2,000</strong> Full Day\n\nScan QRs &amp; Map: ${pg("contact.html", "Contact & QR Page")} · Confirm availability first on ${waLink}`;
+    }
+
+    // 8. Reviews / Trust / Safety / Owner-Driven
+    if (/(review|rating|trust|safe|camera|owner|driver|justdial|google|रिव्यू|सेफ|कैमरा|ओनर)/.test(q)) {
+      return `<strong>Why Riders Trust Lunora Cab Indore:</strong>\n• <strong>5.0★ rated</strong> across <strong>235+ Google Reviews</strong>\n• <strong>NO DRIVER · ONLY OWNER</strong> drives personally\n• In-car safety camera in Ertiga CNG\n• 100% real MP09 fleet photos\n\nRead reviews: ${pg("reviews.html", "Reviews Page")} · ${waLink}`;
+    }
+
+    // 9. Complete Rate List / Fare Card
+    if (/(rate|price|fare|kitna|kiraya|tariff|chart|list|km|रेट|किराया|प्राइस|कितना)/.test(q)) {
+      return `<strong>Lunora Cab Latest Rate Card (Indore):</strong>\n• <strong>Swift Dzire:</strong> Ujjain ₹3,200 · Omkareshwar ₹3,200 · Day ₹3,500 (250 km) · ₹400/hr · ₹11/km\n• <strong>Ertiga CNG:</strong> Ujjain ₹3,800 · Omkareshwar ₹4,500 · Day ₹4,500 (250 km) · ₹450/hr · ₹11/km\n• <strong>MG Windsor EV:</strong> Ujjain ₹3,800 · Omkareshwar ₹4,500 · Day ₹4,500 (250 km) · ₹450/hr · <strong>₹16/km</strong>\n• <strong>Innova Crysta:</strong> Full Day <strong>₹5,000 fixed</strong> (250 km) · <strong>₹18/km</strong>\n• Extra km: ₹12/km · Full Day advance: ₹2,000\n\nOpen ${pg("fare.html", "Fare Calculator")} or book on ${waLink}`;
+    }
+
+    // 10. Booking / Phone / WhatsApp / Contact / Email
+    if (/(book|number|phone|call|whatsapp|email|gmail|contact|नंबर|कॉल|बुक|संपर्क)/.test(q)) {
+      return `<strong>Book Lunora Cab (24×7):</strong>\n• WhatsApp: ${waLink}\n• Call: <a href="tel:+919926666406">99266 66406</a>\n• Email: <strong>rajindore33@gmail.com</strong>\n• Online Form: ${pg("book.html", "Customer Booking Form")}`;
+    }
+
+    // Default helpful welcome
+    return `Namaste! Main <strong>Lunora Cab Indore</strong> AI Assistant hoon (No Driver · Only Owner). Aap mujhse pooch sakte hain:\n• <strong>Latest Rates</strong> (Dzire, Ertiga, Windsor EV ₹16/km, Innova ₹18/km)\n• <strong>Ujjain / Omkareshwar / Tour Packages</strong>\n• <strong>Full Day, Hourly &amp; Airport Cab</strong>\n• <strong>Wedding / Birthday EV</strong> या <strong>Attach Your Car</strong>\n• <strong>Address, UPI (9926253131@ptaxis) &amp; Contact</strong>\n\nDirect booking: ${pg("book.html", "Booking Form")} · ${waLink} · Call 99266 66406`;
   }
 
   function addMsg(htmlText, cls) {
