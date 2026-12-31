@@ -89,7 +89,34 @@ body {
 .hub-card.gold-card strong { color: var(--gold); }
 .hub-card span { color: var(--muted); font-size: 0.88rem; }
 .hub-icon { font-size: 1.55rem; line-height: 1; margin-bottom: 0.2rem; }
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+.trust-card {
+  background: var(--card);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+.trust-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.trust-card figcaption {
+  padding: 0.65rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 700;
+  text-align: center;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+}
 @media (max-width: 900px) { .hub-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) { .trust-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .hub-grid { grid-template-columns: 1fr; } }
 
 .btn {
