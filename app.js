@@ -6,9 +6,9 @@ const WEB3FORMS_KEY = "4adcb924-1e39-43f8-ac5b-cb2243faf90e";
 const RATES = {
   ujjain: { dzire: 3200, ertiga: 3800, windsor: 3800, innova: null },
   omkareshwar: { dzire: 3200, ertiga: 4500, windsor: 4500, innova: null },
-  fullday: { dzire: 3500, ertiga: 4500, windsor: 4500, innova: null },
+  fullday: { dzire: 3500, ertiga: 4500, windsor: 4500, innova: 5000 },
   hourly: { dzire: 400, ertiga: 450, windsor: 450, innova: null },
-  outstation: { dzire: 11, ertiga: 11, windsor: 11, innova: null },
+  outstation: { dzire: 11, ertiga: 11, windsor: 11, innova: 18 },
 };
 
 const VEHICLE_LABELS = {
@@ -161,13 +161,13 @@ document.addEventListener("DOMContentLoaded", () => {
       return `Indore → Ujjain (Mahakal Darshan) rates:\n• Swift Dzire: ₹3,200\n• Ertiga CNG (7-Seater): ₹3,800\n• MG Windsor EV: ₹3,800\n• Innova Crysta: Custom quote\n\nNO DRIVER · ONLY OWNER (early 1:30–2:00 AM Bhasma Aarti pickup available). Confirm toll/parking & book: ${waLink}`;
     }
     if (/(omkar|maheshwar|mandu|outstation|km)/.test(q)) {
-      return `Indore → Omkareshwar rates:\n• Swift Dzire: ₹3,200\n• Ertiga CNG / MG Windsor EV: ₹4,500\n• Outstation MP (200 km+): ₹11/km base rate\n• Extra km (beyond package limit): ₹12/km\n\nBook or check exact round-trip quote: ${waLink}`;
+      return `Indore → Omkareshwar rates:\n• Swift Dzire: ₹3,200\n• Ertiga CNG / MG Windsor EV: ₹4,500\n• Toyota Innova Crysta: ₹18/km (Full Day ₹5,000 fixed)\n• Outstation MP (200 km+): ₹11/km base rate\n• Extra km (beyond package limit): ₹12/km\n\nBook or check exact round-trip quote: ${waLink}`;
     }
     if (/(local|hourly|full day|fullday|airport|city)/.test(q)) {
-      return `Indore Local & Airport:\n• Swift Dzire: ₹400/hr (12 km) · Full Day ₹3,500 (250 km)\n• Ertiga / Windsor EV: ₹450/hr (12 km) · Full Day ₹4,500 (250 km)\n• Extra km: ₹12/km beyond included limit\n• Full Day booking advance: ₹2,000\n• 24×7 Indore Airport pickup & drop\n\nCheck live availability: ${waLink}`;
+      return `Indore Local & Airport:\n• Swift Dzire: ₹400/hr (12 km) · Full Day ₹3,500 (250 km)\n• Ertiga / Windsor EV: ₹450/hr (12 km) · Full Day ₹4,500 (250 km)\n• Toyota Innova Crysta: Full Day ₹5,000 fixed · ₹18/km\n• Extra km: ₹12/km beyond included limit\n• Full Day booking advance: ₹2,000\n• 24×7 Indore Airport pickup & drop\n\nCheck live availability: ${waLink}`;
     }
     if (/(wedding|shaadi|shadi|dulha|birthday|bday|surprise|innova|crysta)/.test(q)) {
-      return `Special Occasions & Premium Fleet:\n• Wedding / Dulha Car: Flower-decorated MG Windsor EV\n• Birthday Boot Surprise: MP09 Green-plate EV\n• Toyota Innova Crysta (7-Seater): Plush white seats for VIP/family\n\nGet your custom quote: ${waLink}`;
+      return `Special Occasions & Premium Fleet:\n• Wedding / Dulha Car: Flower-decorated MG Windsor EV\n• Birthday Boot Surprise: MP09 Green-plate EV\n• Toyota Innova Crysta (7-Seater): ₹18/km · Full Day ₹5,000 fixed\n\nBook now: ${waLink}`;
     }
     if (/(upi|pay|advance|qr|address|location|pata|kahan|where)/.test(q)) {
       return `Address:\n1097, 1st floor, sector-A-1, scheme no. 136, Vijay Nagar, Indore, Madhya Pradesh 452010\n\nUPI Advance: ₹500 standard trip / ₹2,000 Full Day booking (9926253131@ptaxis — Lunora Cab, Paytm/All UPI). Please confirm cab availability first on ${waLink}.`;
