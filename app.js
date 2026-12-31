@@ -23,6 +23,23 @@ const TRIP_LABELS = {
   outstation: "Outstation MP (200 km+)",
 };
 
+function normalizeQtyForTrip(trip, qtyInput) {
+  const raw = Number(qtyInput.value);
+  if (trip === "hourly") {
+    qtyInput.min = "1";
+    qtyInput.max = "24";
+    if (!qtyInput.value || Number.isNaN(raw) || raw < 1 || raw > 24) {
+      qtyInput.value = 4;
+    }
+  } else if (trip === "outstation") {
+    qtyInput.min = "200";
+    qtyInput.removeAttribute("max");
+    if (!qtyInput.value || Number.isNaN(raw) || raw < 200) {
+      qtyInput.value = 250;
+    }
+  }
+}
+
 function updateFare() {
   const trip = document.getElementById("tripType").value;
   const vehicle = document.getElementById("vehicleType").value;
@@ -38,31 +55,38 @@ function updateFare() {
   if (trip === "hourly") {
     qtyWrap.classList.remove("hidden");
     qtyLabel.textContent = "Hours (includes 12 km/hr)";
-    if (Number(qtyInput.value) > 24 || Number(qtyInput.value) < 1) qtyInput.value = 4;
+    qtyInput.min = "1";
+    qtyInput.max = "24";
   } else if (trip === "outstation") {
     qtyWrap.classList.remove("hidden");
     qtyLabel.textContent = "Total Kilometres (min 200 km)";
-    if (Number(qtyInput.value) < 200) qtyInput.value = 250;
+    qtyInput.min = "200";
+    qtyInput.removeAttribute("max");
   } else {
     qtyWrap.classList.add("hidden");
   }
 
   const base = RATES[trip][vehicle];
+  const rawQty = Number(qtyInput.value);
   let fareText = "";
+  let qtyNote = "";
   if (base === null) {
     fareText = "Custom Quote";
     fareNote.textContent = "Toyota Innova Crysta fare is shared instantly on Call / WhatsApp (99266 66406).";
   } else if (trip === "hourly") {
-    const hrs = Math.max(1, Number(qtyInput.value) || 4);
+    const hrs = Math.min(24, Math.max(1, Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 4));
     fareText = `₹${(base * hrs).toLocaleString("en-IN")}`;
+    qtyNote = ` (${hrs} hr)`;
     fareNote.textContent = `${hrs} hr × ₹${base}/hr (includes ${hrs * 12} km; extra ₹12/km). Confirm toll/waiting on WhatsApp.`;
   } else if (trip === "fullday") {
     fareText = `₹${base.toLocaleString("en-IN")}`;
     fareNote.textContent = "Includes 250 km · Extra ₹12/km · ₹2,000 booking advance. Confirm toll, parking & waiting on WhatsApp.";
   } else if (trip === "outstation") {
-    const km = Math.max(200, Number(qtyInput.value) || 200);
+    const km = Math.max(200, Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 200);
+    const minNote = qtyInput.value && rawQty < 200 ? " Minimum 200 km billing applied." : "";
     fareText = `₹${(base * km).toLocaleString("en-IN")}`;
-    fareNote.textContent = `${km} km × ₹${base}/km (200 km+ base rate). Confirm toll, parking & exact car rate on WhatsApp.`;
+    qtyNote = ` (${km} km)`;
+    fareNote.textContent = `${km} km × ₹${base}/km (200 km+ base rate).${minNote} Confirm toll, parking & exact car rate on WhatsApp.`;
   } else {
     fareText = `₹${base.toLocaleString("en-IN")}`;
     fareNote.textContent = "Confirm one-way / round-trip, toll, parking & waiting time on WhatsApp before booking.";
@@ -71,7 +95,7 @@ function updateFare() {
   fareDisplay.textContent = fareText;
   const msg =
     `Hi Lunora Cab! I want to book:\n` +
-    `• Trip: ${TRIP_LABELS[trip]}\n` +
+    `• Trip: ${TRIP_LABELS[trip]}${qtyNote}\n` +
     `• Vehicle: ${VEHICLE_LABELS[vehicle]}\n` +
     `• Estimate: ${fareText}\n` +
     `• Date: ${travelDate}\n` +
@@ -80,6 +104,18 @@ function updateFare() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const tripEl = document.getElementById("tripType");
+  const qtyEl = document.getElementById("qtyInput");
+  if (tripEl && qtyEl) {
+    tripEl.addEventListener("change", () => {
+      normalizeQtyForTrip(tripEl.value, qtyEl);
+      updateFare();
+    });
+    qtyEl.addEventListener("blur", () => {
+      normalizeQtyForTrip(tripEl.value, qtyEl);
+      updateFare();
+    });
+  }
   ["tripType", "vehicleType", "qtyInput", "travelDate", "pickupArea"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -240,6 +276,71 @@ document.addEventListener("DOMContentLoaded", () => {
         deferredPrompt = null;
       } else if (installModal) {
         installModal.classList.remove("hidden");
+      }
+    });
+  }
+
+  // Customer Enquiry / Booking Form -> WhatsApp handoff
+  const custForm = document.getElementById("customerForm");
+  if (custForm) {
+    custForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const pickup = document.getElementById("custPickup").value.trim();
+      const drop = document.getElementById("custDrop").value.trim();
+      const vehicle = document.getElementById("custVehicle").value;
+      const dt = document.getElementById("custDateTime").value || "Flexible";
+      const notes = document.getElementById("custNotes").value.trim() || "—";
+
+      const msg =
+        `NEW CUSTOMER BOOKING ENQUIRY — Lunora Cab\n` +
+        `• Name: ${name}\n` +
+        `• Phone: ${phone}\n` +
+        `• Pickup: ${pickup}\n` +
+        `• Drop / Route: ${drop}\n` +
+        `• Vehicle: ${vehicle}\n` +
+        `• Date & Time: ${dt}\n` +
+        `• Notes: ${notes}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      const statusEl = document.getElementById("custFormMsg");
+      if (statusEl) {
+        statusEl.textContent = "WhatsApp खुल गया है! मैसेज भेजें — हम तुरंत कन्फ़र्म करेंगे।";
+        statusEl.classList.remove("hidden");
+      }
+    });
+  }
+
+  // Attach Your Car Form -> WhatsApp handoff
+  const carForm = document.getElementById("attachCarForm");
+  if (carForm) {
+    carForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const owner = document.getElementById("ownerName").value.trim();
+      const phone = document.getElementById("ownerPhone").value.trim();
+      const model = document.getElementById("carModel").value.trim();
+      const fuel = document.getElementById("carFuel").value;
+      const regNo = document.getElementById("carNumber").value.trim().toUpperCase();
+      const avail = document.getElementById("carAvail").value;
+      const notes = document.getElementById("carNotes").value.trim() || "—";
+
+      const msg =
+        `CAR ATTACH REQUEST — Lunora Cab Partner Fleet\n` +
+        `• Owner/Driver: ${owner}\n` +
+        `• Phone: ${phone}\n` +
+        `• Car Model: ${model}\n` +
+        `• Fuel Type: ${fuel}\n` +
+        `• Vehicle No.: ${regNo}\n` +
+        `• Availability: ${avail}\n` +
+        `• Notes: ${notes}\n\n` +
+        `(Attaching RC, DL, Insurance & car photos next)`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      const statusEl = document.getElementById("carFormMsg");
+      if (statusEl) {
+        statusEl.textContent = "WhatsApp खुल गया है! उसी चैट में RC, DL, Insurance व गाड़ी की फ़ोटो भेज दें।";
+        statusEl.classList.remove("hidden");
       }
     });
   }
