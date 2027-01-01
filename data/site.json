@@ -36,7 +36,7 @@
     "omkareshwar": { "dzire": 3200, "ertiga": 4500, "windsor": 4500, "innova": null },
     "fullday": { "dzire": 3500, "ertiga": 4500, "windsor": 4500, "innova": 5000 },
     "hourly": { "dzire": 400, "ertiga": 450, "windsor": 450, "innova": null },
-    "outstation": { "dzire": 11, "ertiga": 11, "windsor": 16, "innova": 18 }
+    "outstation": { "dzire": 11, "ertiga": 13, "windsor": 16, "innova": 18 }
   },
   "trips": [
     { "id": "ujjain", "label": "Indore → Ujjain (Mahakal Darshan)" },
@@ -80,7 +80,7 @@
       ],
       "rateLines": [
         { "label": "Full Day (250 km)", "value": "₹4,500" },
-        { "label": "Outstation (200 km+)", "value": "₹11/km" },
+        { "label": "Outstation (200 km+)", "value": "₹13/km" },
         { "label": "Ujjain / Omkareshwar", "value": "₹3,800 / ₹4,500" },
         { "label": "Local Hourly (12 km)", "value": "₹450/hr" }
       ],
@@ -111,12 +111,12 @@
       "name": "Swift Dzire",
       "category": "Sedan · Value Choice",
       "seats": "4-Seater",
-      "image": null,
-      "alt": "Swift Dzire sedan booking — real photo coming soon",
-      "orientation": "placeholder",
+      "image": "images/13_swift_dzire_side.jpg",
+      "alt": "White Maruti Suzuki Swift Dzire MP09 BJ 1468 with Lunora Cab branding",
+      "orientation": "landscape",
       "highlights": [
-        "Reliable compact AC sedan for solo, couple & airport rides",
-        "Real vehicle photo will be uploaded here shortly"
+        "Commercial AC sedan (MP09 BJ 1468) with roof luggage carrier",
+        "Ideal for solo, couple, airport, Ujjain & Omkareshwar rides"
       ],
       "rateLines": [
         { "label": "Full Day (250 km)", "value": "₹3,500" },

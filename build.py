@@ -11,7 +11,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8"))
-BUILD_VERSION = "20261231r4"
+BUILD_VERSION = "20270101r5"
 
 B = DATA["brand"]
 P = DATA["policies"]
@@ -538,10 +538,12 @@ def build_public_pages():
         <div class="fleet-grid">{fleet_full}</div>
 
         <div class="gallery-strip">
+          <figure><img src="images/14_swift_dzire_front.jpg" alt="White Swift Dzire MP09 BJ 1468 front view" loading="lazy" /><figcaption>Swift Dzire · Front View (MP09 BJ 1468)</figcaption></figure>
           <figure><img src="images/03_mg_windsor_ev_side.jpg" alt="MG Windsor EV side profile" loading="lazy" /><figcaption>MG Windsor EV · Side Profile</figcaption></figure>
           <figure><img src="images/07_ertiga_safety_camera.jpg" alt="In-car safety dashboard camera inside Ertiga CNG" loading="lazy" /><figcaption>Ertiga CNG · In-Car Safety Camera</figcaption></figure>
           <figure><img src="images/08_ertiga_seats.jpg" alt="Clean 3-row Ertiga seating" loading="lazy" /><figcaption>Ertiga CNG · Clean 3-Row Seating</figcaption></figure>
           <figure><img src="images/05_innova_crysta_interior.jpg" alt="Toyota Innova Crysta plush white interior" loading="lazy" /><figcaption>Innova Crysta · Plush White Interior</figcaption></figure>
+          <figure><img src="images/01_mg_windsor_ev_front.jpg" alt="MG Windsor EV MP09 green plate front view" loading="lazy" /><figcaption>MG Windsor EV · Green Plate</figcaption></figure>
         </div>
       </div>
     </section>
