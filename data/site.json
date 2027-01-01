@@ -21,7 +21,8 @@
     "upiId": "9926253131@ptaxis",
     "upiName": "Lunora Cab",
     "web3FormsEndpoint": "https://api.web3forms.com/submit",
-    "web3FormsKey": "4adcb924-1e39-43f8-ac5b-cb2243faf90e"
+    "web3FormsKey": "4adcb924-1e39-43f8-ac5b-cb2243faf90e",
+    "attachCarEndpoint": ""
   },
   "policies": {
     "extraKmRate": 12,

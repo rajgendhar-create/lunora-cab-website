@@ -1,20 +1,35 @@
-// Lunora Cab — Booking & Attach Car Forms (Web3Forms Gmail + WhatsApp + Side-by-Side Photo Stitcher)
+// Lunora Cab — Booking & Attach Car Forms
+// - No forced WhatsApp popup hijacking the user's screen on submit!
+// - Customer Booking Form -> Web3Forms -> owner Gmail (rajindore33@gmail.com)
+// - Attach Car Form -> uses free file-upload endpoint (data/site.json attachCarEndpoint, e.g. Getform)
+//   for Owner + Car photos when configured; until then, sends all text details quietly via Web3Forms
+//   and honestly offers an optional WhatsApp button to attach photos directly.
 (() => {
   const D = window.LUNORA_DATA;
 
-  async function sendToWeb3Forms(subject, fields, attachmentBlob, attachmentName) {
+  async function sendToWeb3Forms(subject, fields) {
     const fd = new FormData();
     fd.append("access_key", D.brand.web3FormsKey);
     fd.append("from_name", `${D.brand.name} Website`);
     fd.append("subject", subject);
     fd.append("botcheck", "");
     Object.entries(fields).forEach(([k, v]) => fd.append(k, String(v ?? "")));
-    if (attachmentBlob) {
-      fd.append("attachment", attachmentBlob, attachmentName || "attachment.jpg");
-    }
     const res = await fetch(D.brand.web3FormsEndpoint, { method: "POST", body: fd });
     const data = await res.json().catch(() => ({}));
     return { ok: res.ok && Boolean(data.success), message: data.message || "" };
+  }
+
+  async function sendToFileEndpoint(endpoint, fields, ownerBlob, carBlob, slug) {
+    const fd = new FormData();
+    Object.entries(fields).forEach(([k, v]) => fd.append(k, String(v ?? "")));
+    if (ownerBlob) fd.append("owner_photo", ownerBlob, `${slug}_owner.jpg`);
+    if (carBlob) fd.append("car_photo", carBlob, `${slug}_car.jpg`);
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: fd,
+    });
+    return { ok: res.ok, message: res.ok ? "" : `HTTP ${res.status}` };
   }
 
   function renderStatus(el, html, kind) {
@@ -25,16 +40,16 @@
     if (kind === "err") el.classList.add("status-err");
   }
 
-  function buildLinks(waUrl, mailUrl) {
+  function optionalActions(waUrl, mailUrl, waLabel) {
     return (
       `<div class="status-actions">` +
-      `<a class="btn btn-wa btn-sm" href="${waUrl}" target="_blank" rel="noopener noreferrer">Send on WhatsApp (${D.brand.whatsappPhone})</a>` +
+      `<a class="btn btn-wa btn-sm" href="${waUrl}" target="_blank" rel="noopener noreferrer">${waLabel || `Chat on WhatsApp (${D.brand.whatsappPhone})`}</a>` +
       `<a class="btn btn-outline btn-sm" href="${mailUrl}">Open in Gmail</a>` +
       `</div>`
     );
   }
 
-  // Customer Enquiry / Booking Form
+  // ---------- 1. Customer Enquiry / Booking Form ----------
   const custForm = document.getElementById("customerForm");
   if (custForm) {
     custForm.addEventListener("submit", async (e) => {
@@ -74,25 +89,32 @@
       } catch {}
 
       btn.disabled = false;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-      renderStatus(
-        statusEl,
-        (ok
-          ? `Booking sent to ${D.brand.email}. Tap below to confirm instantly on WhatsApp.`
-          : `Could not auto-send email right now. Please tap WhatsApp or Gmail below to send your enquiry.`) +
-          buildLinks(waUrl, mailUrl),
-        ok ? "" : "warn"
-      );
+      if (ok) {
+        custForm.reset();
+        renderStatus(
+          statusEl,
+          `<strong>Booking enquiry submitted!</strong> Details have been sent privately to Lunora Cab. We will call or message you shortly.` +
+            optionalActions(waUrl, mailUrl, "Optional: Send on WhatsApp"),
+          ""
+        );
+      } else {
+        renderStatus(
+          statusEl,
+          `Could not auto-send email right now. Please tap below to send your enquiry directly.` +
+            optionalActions(waUrl, mailUrl),
+          "warn"
+        );
+      }
     });
   }
 
-  // Dedicated Attach Your Car + Photo Upload Form
+  // ---------- 2. Dedicated Attach Your Car + Photo Upload Form ----------
   const driverForm = document.getElementById("driverRegForm");
   if (!driverForm) return;
 
-  const photoImgs = { owner: null, car: null };
+  const photoBlobs = { owner: null, car: null };
 
-  function compressImage(file, maxSide = 1024, quality = 0.78) {
+  function compressToBlob(file, maxSide = 1024, quality = 0.78) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onerror = () => reject(new Error("Read failed"));
@@ -105,43 +127,18 @@
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve({ img, dataUrl: canvas.toDataURL("image/jpeg", quality) });
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) return reject(new Error("Compression failed"));
+              resolve({ blob, dataUrl: canvas.toDataURL("image/jpeg", quality) });
+            },
+            "image/jpeg",
+            quality
+          );
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
-    });
-  }
-
-  function stitchPhotos(ownerImg, carImg) {
-    return new Promise((resolve) => {
-      if (!ownerImg && !carImg) return resolve(null);
-      const h = 560;
-      const pad = 16;
-      const labelH = 34;
-      const wOf = (im) => Math.max(260, Math.round((im.width / im.height) * h));
-      const w1 = ownerImg ? wOf(ownerImg) : 0;
-      const w2 = carImg ? wOf(carImg) : 0;
-      const totalW = pad + w1 + (ownerImg && carImg ? pad : 0) + w2 + pad;
-      const canvas = document.createElement("canvas");
-      canvas.width = totalW;
-      canvas.height = h + labelH + pad * 2;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#143a28";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.font = "bold 18px sans-serif";
-      ctx.fillStyle = "#f7eed9";
-      let x = pad;
-      if (ownerImg) {
-        ctx.drawImage(ownerImg, x, pad + labelH, w1, h);
-        ctx.fillText("OWNER / DRIVER PHOTO", x, pad + 22);
-        x += w1 + pad;
-      }
-      if (carImg) {
-        ctx.drawImage(carImg, x, pad + labelH, w2, h);
-        ctx.fillText("CAR PHOTO", x, pad + 22);
-      }
-      canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.78);
     });
   }
 
@@ -153,15 +150,15 @@
       const file = input.files && input.files[0];
       if (!file) return;
       try {
-        const out = await compressImage(file);
-        photoImgs[key] = out.img;
+        const out = await compressToBlob(file);
+        photoBlobs[key] = out.blob;
         preview.innerHTML = "";
         const el = document.createElement("img");
         el.src = out.dataUrl;
         el.alt = key === "owner" ? "Owner photo preview" : "Car photo preview";
         preview.appendChild(el);
       } catch {
-        photoImgs[key] = null;
+        photoBlobs[key] = null;
         preview.textContent = "Could not read photo — please try another image.";
       }
     });
@@ -181,8 +178,23 @@
     const city = document.getElementById("dCity").value.trim() || "Indore";
     const notes = document.getElementById("dNotes").value.trim() || "—";
 
+    const fields = {
+      "Form Type": "Car Owner Photo Registration",
+      "Owner / Driver Name": name,
+      Mobile: phone,
+      "Car Model": model,
+      "Vehicle Number": carNumber,
+      "Fuel Type": fuel,
+      Availability: availability,
+      City: city,
+      Notes: notes,
+    };
+
+    const hasPhotos = Boolean(photoBlobs.owner || photoBlobs.car);
+    const fileEndpoint = (D.brand.attachCarEndpoint || "").trim();
+    const slug = carNumber.replace(/[^A-Za-z0-9]/g, "") || "partner";
     const msg =
-      `NEW CAR ATTACH REQUEST — ${D.brand.name}\n` +
+      `CAR ATTACH REGISTRATION — ${D.brand.name}\n` +
       `• Owner/Driver: ${name}\n• Mobile: ${phone}\n• Car Model: ${model}\n` +
       `• Vehicle No.: ${carNumber}\n• Fuel: ${fuel}\n• Availability: ${availability}\n` +
       `• City: ${city}\n• Notes: ${notes}`;
@@ -192,42 +204,64 @@
     const statusEl = document.getElementById("dStatus");
 
     btn.disabled = true;
-    renderStatus(statusEl, "Uploading registration & photos securely…");
+    renderStatus(statusEl, "Submitting registration securely…");
 
-    const combinedBlob = await stitchPhotos(photoImgs.owner, photoImgs.car);
-    const fileSlug = `lunora_${carNumber.replace(/[^A-Za-z0-9]/g, "") || "partner"}.jpg`;
     let ok = false;
+    let photosUploaded = false;
     let errText = "";
+
     try {
-      const res = await sendToWeb3Forms(
-        `New Car Attach: ${model} (${carNumber})`,
-        {
-          "Form Type": "Car Owner Photo Registration",
-          "Owner / Driver Name": name,
-          Mobile: phone,
-          "Car Model": model,
-          "Vehicle Number": carNumber,
-          "Fuel Type": fuel,
-          Availability: availability,
-          City: city,
-          Notes: notes,
-        },
-        combinedBlob,
-        fileSlug
-      );
-      ok = res.ok;
-      errText = res.message;
-    } catch {}
+      if (fileEndpoint) {
+        const res = await sendToFileEndpoint(fileEndpoint, fields, photoBlobs.owner, photoBlobs.car, slug);
+        ok = res.ok;
+        photosUploaded = res.ok && hasPhotos;
+        errText = res.message;
+      } else {
+        // Web3Forms Free Plan accepts text only (file attachments require Pro or Getform Free).
+        const res = await sendToWeb3Forms(`New Car Attach: ${model} (${carNumber})`, {
+          ...fields,
+          "Photo Status": hasPhotos
+            ? "User selected photo(s); connect Getform free endpoint in data/site.json to receive attachments directly."
+            : "No photo selected",
+        });
+        ok = res.ok;
+        errText = res.message;
+      }
+    } catch {
+      errText = "Network error";
+    }
 
     btn.disabled = false;
-    window.open(waUrl, "_blank", "noopener,noreferrer");
-    renderStatus(
-      statusEl,
-      (ok
-        ? `Submitted to owner Gmail (${D.brand.email})${combinedBlob ? " with attached photo(s)" : ""}. Tap WhatsApp below to share RC/DL directly too.`
-        : `Email upload did not complete${errText ? " (" + errText + ")" : ""}. Please send details & photos via WhatsApp or Gmail below.`) +
-        buildLinks(waUrl, mailUrl),
-      ok ? "" : "warn"
-    );
+
+    if (ok && (!hasPhotos || photosUploaded)) {
+      driverForm.reset();
+      photoBlobs.owner = null;
+      photoBlobs.car = null;
+      const op = document.getElementById("ownerPhotoPreview");
+      const cp = document.getElementById("carPhotoPreview");
+      if (op) op.innerHTML = "";
+      if (cp) cp.innerHTML = "";
+      renderStatus(
+        statusEl,
+        `<strong>Registration submitted!</strong> Your details${photosUploaded ? " and photos" : ""} were sent privately to Lunora Cab.` +
+          optionalActions(waUrl, mailUrl, "Optional: Chat on WhatsApp"),
+        ""
+      );
+    } else if (ok && hasPhotos && !photosUploaded) {
+      // Honest notice: text arrived in owner Gmail, photo needs Getform OR optional WhatsApp send
+      renderStatus(
+        statusEl,
+        `<strong>Your details have been submitted to Lunora Cab!</strong> Auto photo upload is being enabled — if you want to share your car/owner photo right now, please tap below (optional).` +
+          optionalActions(waUrl, mailUrl, `Send Photo on WhatsApp (${D.brand.whatsappPhone})`),
+        "warn"
+      );
+    } else {
+      renderStatus(
+        statusEl,
+        `Submission failed${errText ? " (" + errText + ")" : ""}. Please tap below to send directly.` +
+          optionalActions(waUrl, mailUrl),
+        "warn"
+      );
+    }
   });
 })();
