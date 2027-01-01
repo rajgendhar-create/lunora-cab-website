@@ -204,7 +204,8 @@ export default {
         system_instruction: SYSTEM_INSTRUCTION,
         input: message,
         generation_config: {
-          max_output_tokens: 320,
+          thinking_level: "low",
+          max_output_tokens: 1500,
         },
       };
       if (body?.previous_interaction_id && typeof body.previous_interaction_id === "string") {
