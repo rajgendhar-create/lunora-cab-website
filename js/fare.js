@@ -13,6 +13,7 @@
   const fareDisplay = document.getElementById("fareDisplay");
   const fareNote = document.getElementById("fareNote");
   const bookBtn = document.getElementById("bookCalcBtn");
+  const waBtn = document.getElementById("waCalcBtn");
 
   const vehicleName = (id) => {
     const f = D.fleet.find((x) => x.id === id);
@@ -94,7 +95,15 @@
       `• Estimate: ${fareText}\n` +
       `• Date: ${travelDate}\n` +
       `• Pickup: ${pickup}`;
-    bookBtn.href = `https://wa.me/${D.brand.whatsappDigits}?text=${encodeURIComponent(msg)}`;
+    const qs = new URLSearchParams({
+      vehicle,
+      drop: tripName(trip) + qtyNote,
+      pickup: pickup === "Indore" ? "" : pickup,
+      fare: fareText,
+    });
+    if (dateEl.value) qs.set("date", dateEl.value);
+    if (bookBtn) bookBtn.href = `book.html?${qs.toString()}`;
+    if (waBtn) waBtn.href = `https://wa.me/${D.brand.whatsappDigits}?text=${encodeURIComponent(msg)}`;
   }
 
   tripEl.addEventListener("change", () => {

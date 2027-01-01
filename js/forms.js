@@ -52,6 +52,33 @@
   // ---------- 1. Customer Enquiry / Booking Form ----------
   const custForm = document.getElementById("customerForm");
   if (custForm) {
+    // Auto-prefill when user clicks Book on a specific car, package, or fare calculator
+    const params = new URLSearchParams(window.location.search);
+    const vParam = (params.get("vehicle") || "").toLowerCase();
+    if (vParam) {
+      const targetCar = D.fleet.find((f) => f.id === vParam || f.name.toLowerCase() === vParam);
+      const sel = document.getElementById("custVehicle");
+      if (targetCar && sel) {
+        sel.value = targetCar.name;
+      }
+    }
+    const dropParam = params.get("drop");
+    if (dropParam && document.getElementById("custDrop")) {
+      document.getElementById("custDrop").value = dropParam;
+    }
+    const pickupParam = params.get("pickup");
+    if (pickupParam && document.getElementById("custPickup")) {
+      document.getElementById("custPickup").value = pickupParam;
+    }
+    const fareParam = params.get("fare");
+    if (fareParam && document.getElementById("custNotes")) {
+      document.getElementById("custNotes").value = `Estimated base fare: ${fareParam}`;
+    }
+    const dateParam = params.get("date");
+    if (dateParam && document.getElementById("custDateTime")) {
+      document.getElementById("custDateTime").value = `${dateParam}T09:00`;
+    }
+
     custForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("custName").value.trim();

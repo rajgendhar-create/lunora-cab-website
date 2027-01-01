@@ -11,7 +11,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8"))
-BUILD_VERSION = "20270101r7"
+BUILD_VERSION = "20270101r8"
 
 B = DATA["brand"]
 P = DATA["policies"]
@@ -45,6 +45,10 @@ def stars_svg():
 def wa_url(text="Hi Lunora Cab, I want to book a cab in Indore."):
     from urllib.parse import quote
     return f"https://wa.me/{B['whatsappDigits']}?text={quote(text)}"
+
+def quote_pkg(text):
+    from urllib.parse import quote
+    return quote(text, safe="")
 
 def inr(val):
     return f"₹{int(val):,}"
@@ -288,7 +292,7 @@ def vehicle_card_html(v, compact=False):
             </div>
             <dl class="vehicle-rates">{rates_dl}</dl>
             {notes_html}
-            <a class="btn btn-primary btn-sm btn-block" href="{e(wa_url(v['waText']))}" target="_blank" rel="noopener noreferrer">Book {e(v['name'])}</a>
+            <a class="btn btn-primary btn-sm btn-block" href="book.html?vehicle={e(v['id'])}">Book {e(v['name'])}</a>
           </div>
         </article>"""
 
@@ -520,7 +524,8 @@ def build_public_pages():
           <span>Estimated Base Fare</span>
           <div id="fareDisplay" class="fare-big tabular">{inr(R['ujjain']['dzire'])}</div>
           <p id="fareNote" class="calc-note">Confirm one-way / round-trip, toll, parking &amp; waiting time on WhatsApp before booking.</p>
-          <a id="bookCalcBtn" class="btn btn-wa btn-block" href="{e(wa_url())}" target="_blank" rel="noopener noreferrer">{svg("message", "icon icon-sm")} Lock Fare on WhatsApp</a>
+          <a id="bookCalcBtn" class="btn btn-brass btn-block" href="book.html">{svg("calendar", "icon icon-sm")} Book This Ride</a>
+          <a id="waCalcBtn" class="btn btn-wa btn-block" href="{e(wa_url())}" target="_blank" rel="noopener noreferrer">{svg("message", "icon icon-sm")} Confirm on WhatsApp</a>
           <a class="btn btn-on-dark btn-block" href="tel:{e(B['callPhoneE164'])}">{svg("phone", "icon icon-sm")} Call {e(B['callPhone'])}</a>
         </aside>
       </div>
@@ -590,7 +595,7 @@ def build_public_pages():
           <h3>{e(pk['title'])}</h3>
           <p>{e(pk['description'])}</p>
           <div class="pkg-price tabular">{e(pk['price'])}</div>
-          <a class="btn btn-primary btn-sm" href="{e(wa_url(pk['waText']))}" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>
+          <a class="btn btn-primary btn-sm" href="book.html?drop={quote_pkg(pk['title'])}">Book This Package</a>
         </article>"""
         for pk in DATA["packages"]
     )
