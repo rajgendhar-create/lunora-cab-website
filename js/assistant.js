@@ -86,75 +86,6 @@
     return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
   }
 
-  function toSpeechText(html) {
-    const withBreaks = html
-      .replace(/<a\b[^>]*>.*?<\/a>/gi, " ")
-      .replace(/<br\s*\/?>/gi, ". ")
-      .replace(/\n+/g, ". ");
-    let txt = stripHtml(withBreaks);
-    txt = txt
-      .replace(/₹\s*([\d,]+)\s*\/\s*km\b/gi, "$1 rupees per kilometre")
-      .replace(/₹\s*([\d,]+)\s*\/\s*hr\b/gi, "$1 rupees per hour")
-      .replace(/₹\s*([\d,]+)/g, "$1 rupees")
-      .replace(/(\d+)\s*km\+/gi, "$1 kilometres plus")
-      .replace(/(\d+)\s*km\b/gi, "$1 kilometres")
-      .replace(/\/\s*km\b/gi, " per kilometre")
-      .replace(/\/\s*hr\b/gi, " per hour")
-      .replace(/(\d{5})\s+(\d{5})/g, (_, a, b) => `${a.split("").join(" ")}, ${b.split("").join(" ")}`)
-      .replace(/[•·|]+/g, ", ")
-      .replace(/→/g, " to ")
-      .replace(/[—–]/g, ", ")
-      .replace(/&/g, " and ")
-      .replace(/\s*,\s*\./g, ".")
-      .replace(/(\.\s*)+/g, ". ")
-      .replace(/,\s*,+/g, ", ")
-      .replace(/\s{2,}/g, " ")
-      .trim();
-    if (txt.length > 320) {
-      const cut = txt.lastIndexOf(".", 320);
-      txt = cut > 80 ? txt.slice(0, cut + 1) : txt.slice(0, 320);
-    }
-    return txt;
-  }
-
-  let cachedVoices = [];
-  function loadVoices() {
-    if (!("speechSynthesis" in window)) return;
-    try {
-      const list = window.speechSynthesis.getVoices();
-      if (list && list.length) cachedVoices = list;
-    } catch {}
-  }
-  if ("speechSynthesis" in window) {
-    loadVoices();
-    if (typeof window.speechSynthesis.addEventListener === "function") {
-      window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
-    } else {
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-  }
-
-  function scoreSoftIndianVoice(v) {
-    const name = (v.name || "").toLowerCase();
-    let score = 0;
-    if (/natural|neural|enhanced|premium|wavenet/.test(name)) score += 40;
-    if (/swara|neerja|veena|lekha|heera|aditi|priya|isha|kalpana|kavya|shruti|sangeeta|ananya|kajal|raveena|tanya|nisha|pooja|meera|female/.test(name)) score += 30;
-    if (/google/.test(name)) score += 18;
-    if (/male|ravi|prabhat|madhur|rishi|hemant/.test(name)) score -= 12;
-    return score;
-  }
-
-  function pickIndianVoice(hasDevanagari) {
-    loadVoices();
-    if (!cachedVoices.length) return null;
-    const isHi = (v) => /^hi([-_]|$)/i.test(v.lang || "") || /hindi|हिन्दी/i.test(v.name || "");
-    const isEnIn = (v) => /^en[-_]in$/i.test(v.lang || "") || /india/i.test(v.name || "");
-    const hiVoices = cachedVoices.filter(isHi).sort((a, b) => scoreSoftIndianVoice(b) - scoreSoftIndianVoice(a));
-    const enInVoices = cachedVoices.filter(isEnIn).sort((a, b) => scoreSoftIndianVoice(b) - scoreSoftIndianVoice(a));
-    if (hasDevanagari) return hiVoices[0] || enInVoices[0] || null;
-    return enInVoices[0] || hiVoices[0] || null;
-  }
-
   let speakReplies = false;
   const voiceToggle = document.getElementById("aiVoiceToggle");
   const micBtn = document.getElementById("aiMicBtn");
@@ -163,20 +94,11 @@
   function speakText(html) {
     if (!("speechSynthesis" in window)) return;
     try {
-      const synth = window.speechSynthesis;
-      synth.cancel();
-      if (synth.paused && typeof synth.resume === "function") synth.resume();
-      const spoken = toSpeechText(html);
-      if (!spoken) return;
-      const hasDevanagari = /[\u0900-\u097F]/.test(spoken);
-      const voice = pickIndianVoice(hasDevanagari);
-      const u = new SpeechSynthesisUtterance(spoken);
-      if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : (hasDevanagari ? "hi-IN" : "en-IN");
-      u.rate = 0.84;   // Calm, slower pacing
-      u.pitch = 0.96;  // Soft, warm tone
-      u.volume = 0.86; // Gentle volume
-      synth.speak(u);
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(stripHtml(html).slice(0, 280));
+      u.lang = "hi-IN";
+      u.rate = 1.02;
+      window.speechSynthesis.speak(u);
     } catch {}
   }
 
