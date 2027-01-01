@@ -11,7 +11,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8"))
-BUILD_VERSION = "20270101r6"
+BUILD_VERSION = "20270101r7"
 
 B = DATA["brand"]
 P = DATA["policies"]
@@ -32,6 +32,8 @@ ICONS = {
     "map-pin": '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
     "download": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
     "upload": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+    "mic": '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>',
+    "volume": '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
 }
 
 def svg(name, cls="icon"):
@@ -214,9 +216,12 @@ def render_public_shell(active, title, description, body_html, scripts):
     <div class="ai-head">
       <div>
         <strong>Lunora Cab Assistant</strong>
-        <small>Instant rates, routes &amp; booking help</small>
+        <small>Type or tap mic to speak (Hindi / English)</small>
       </div>
-      <button id="aiChatClose" type="button" class="ai-close" aria-label="Close assistant">{svg("x")}</button>
+      <div style="display:flex;align-items:center;gap:0.25rem;">
+        <button id="aiVoiceToggle" type="button" class="ai-close" aria-pressed="false" aria-label="Toggle voice replies" title="Toggle voice reply">{svg("volume", "icon icon-sm")}</button>
+        <button id="aiChatClose" type="button" class="ai-close" aria-label="Close assistant">{svg("x")}</button>
+      </div>
     </div>
     <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
     <div class="ai-chips">
@@ -226,7 +231,8 @@ def render_public_shell(active, title, description, body_html, scripts):
       <button type="button" class="ai-chip" data-q="UPI advance and address?">UPI &amp; Address</button>
     </div>
     <form id="aiForm" class="ai-form">
-      <input id="aiInput" type="text" placeholder="Ask in Hindi or English…" autocomplete="off" />
+      <button id="aiMicBtn" type="button" class="ai-mic hidden" aria-label="Speak your question" title="Speak (Hindi / English)">{svg("mic", "icon icon-sm")}</button>
+      <input id="aiInput" type="text" placeholder="Ask or speak in Hindi / English…" autocomplete="off" />
       <button type="submit" class="btn btn-primary btn-sm">Send</button>
     </form>
   </aside>

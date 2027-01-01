@@ -80,15 +80,91 @@
     }
   }
 
-  function handleAsk(text) {
+  function stripHtml(h) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = h;
+    return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+  }
+
+  let speakReplies = false;
+  const voiceToggle = document.getElementById("aiVoiceToggle");
+  const micBtn = document.getElementById("aiMicBtn");
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  function speakText(html) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(stripHtml(html).slice(0, 280));
+      u.lang = "hi-IN";
+      u.rate = 1.02;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  if (voiceToggle) {
+    voiceToggle.addEventListener("click", () => {
+      speakReplies = !speakReplies;
+      voiceToggle.setAttribute("aria-pressed", String(speakReplies));
+      if (!speakReplies && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+  }
+
+  function handleAsk(text, fromVoice = false) {
     const clean = text.trim();
     if (!clean) return;
     addMsg(clean, "user");
-    addMsg(replyFor(clean), "bot");
+    const reply = replyFor(clean);
+    addMsg(reply, "bot");
+    if (fromVoice || speakReplies) speakText(reply);
+  }
+
+  if (SpeechRec && micBtn) {
+    micBtn.classList.remove("hidden");
+    const rec = new SpeechRec();
+    rec.lang = "hi-IN";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    let listening = false;
+
+    const setListening = (on) => {
+      listening = on;
+      micBtn.classList.toggle("listening", on);
+      input.placeholder = on ? "Listening… speak now" : "Ask or speak in Hindi / English…";
+    };
+
+    rec.addEventListener("result", (ev) => {
+      const heard = ev.results?.[0]?.[0]?.transcript || "";
+      if (heard) {
+        input.value = "";
+        handleAsk(heard, true);
+      }
+    });
+    rec.addEventListener("end", () => setListening(false));
+    rec.addEventListener("error", () => {
+      setListening(false);
+      addMsg("Mic access unavailable or nothing heard. You can type your question or tap a quick button below.", "bot");
+    });
+
+    micBtn.addEventListener("click", () => {
+      if (listening) {
+        rec.stop();
+      } else {
+        try {
+          setListening(true);
+          rec.start();
+        } catch {
+          setListening(false);
+        }
+      }
+    });
   }
 
   toggleBtn.addEventListener("click", () => setOpen(panel.classList.contains("hidden")));
-  closeBtn.addEventListener("click", () => setOpen(false));
+  closeBtn.addEventListener("click", () => {
+    setOpen(false);
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panel.classList.contains("hidden")) setOpen(false);
   });
