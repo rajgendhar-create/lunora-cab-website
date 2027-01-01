@@ -22,7 +22,8 @@
     "upiName": "Lunora Cab",
     "web3FormsEndpoint": "https://api.web3forms.com/submit",
     "web3FormsKey": "4adcb924-1e39-43f8-ac5b-cb2243faf90e",
-    "attachCarEndpoint": ""
+    "attachCarEndpoint": "",
+    "geminiWorkerUrl": ""
   },
   "policies": {
     "extraKmRate": 12,

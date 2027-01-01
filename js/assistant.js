@@ -1,4 +1,8 @@
-// Lunora Cab — Bilingual Assistant Widget (Reads Single-Source window.LUNORA_DATA)
+// Lunora Cab — Ask Lunora AI Widget
+// - When data/site.json brand.geminiWorkerUrl is set: uses secure Cloudflare Worker proxy
+//   (gemini-helium for smart bilingual chat + gemini-3.8-flash-lite-tts for natural Gemini voice).
+// - When geminiWorkerUrl is empty or temporarily unreachable: falls back cleanly to verified
+//   local single-source answers (window.LUNORA_DATA) + browser hi-IN speechSynthesis.
 (() => {
   const toggleBtn = document.getElementById("aiChatToggle");
   const panel = document.getElementById("aiChatPanel");
@@ -11,6 +15,40 @@
   const input = document.getElementById("aiInput");
   const R = D.rates;
   const P = D.policies;
+  const WORKER_URL = (D.brand.geminiWorkerUrl || "").trim().replace(/\/+$/, "");
+
+  let lastInteractionId = null;
+  let activeAudio = null;
+  let activeAudioUrl = null;
+  let isSending = false;
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatAiText(raw) {
+    // Safe HTML formatter for Gemini plain-text / light markdown replies (XSS-safe).
+    let s = escapeHtml(raw);
+    s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(
+      /\b(book|fare|fleet|packages|reviews|attach-car|payment|contact)\.html\b/g,
+      (_, p) => `<a href="${p}.html">${p}.html</a>`
+    );
+    s = s.replace(
+      /\b99266\s?66309\b/g,
+      `<a href="https://wa.me/${D.brand.whatsappDigits}" target="_blank" rel="noopener noreferrer">99266 66309</a>`
+    );
+    s = s.replace(
+      /\b99266\s?66406\b/g,
+      `<a href="tel:${D.brand.callPhoneE164}">99266 66406</a>`
+    );
+    return s;
+  }
 
   function replyFor(rawText) {
     const q = rawText.toLowerCase();
@@ -67,6 +105,7 @@
     else div.innerHTML = htmlText;
     msgs.appendChild(div);
     msgs.scrollTop = msgs.scrollHeight;
+    return div;
   }
 
   function setOpen(open) {
@@ -86,37 +125,121 @@
     return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
   }
 
-  let speakReplies = false;
-  const voiceToggle = document.getElementById("aiVoiceToggle");
-  const micBtn = document.getElementById("aiMicBtn");
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function stopAudio() {
+    if (activeAudio) {
+      try {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+      } catch {}
+      activeAudio = null;
+    }
+    if (activeAudioUrl) {
+      URL.revokeObjectURL(activeAudioUrl);
+      activeAudioUrl = null;
+    }
+    if ("speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {}
+    }
+  }
 
-  function speakText(html) {
+  function speakFallback(plain) {
     if (!("speechSynthesis" in window)) return;
     try {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(stripHtml(html).slice(0, 280));
+      const u = new SpeechSynthesisUtterance(plain.slice(0, 280));
       u.lang = "hi-IN";
       u.rate = 1.02;
       window.speechSynthesis.speak(u);
     } catch {}
   }
 
+  async function speakText(html) {
+    stopAudio();
+    const plain = stripHtml(html).slice(0, 320);
+    if (!plain) return;
+
+    if (WORKER_URL) {
+      try {
+        const res = await fetch(`${WORKER_URL}/tts`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: plain }),
+        });
+        if (res.ok) {
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const audio = new Audio(url);
+          activeAudio = audio;
+          activeAudioUrl = url;
+          audio.addEventListener("ended", stopAudio, { once: true });
+          audio.addEventListener("error", () => {
+            stopAudio();
+            speakFallback(plain);
+          }, { once: true });
+          await audio.play();
+          return;
+        }
+      } catch {}
+    }
+    speakFallback(plain);
+  }
+
+  let speakReplies = false;
+  const voiceToggle = document.getElementById("aiVoiceToggle");
+  const micBtn = document.getElementById("aiMicBtn");
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
   if (voiceToggle) {
     voiceToggle.addEventListener("click", () => {
       speakReplies = !speakReplies;
       voiceToggle.setAttribute("aria-pressed", String(speakReplies));
-      if (!speakReplies && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (!speakReplies) stopAudio();
     });
   }
 
-  function handleAsk(text, fromVoice = false) {
+  async function askGemini(message) {
+    const res = await fetch(`${WORKER_URL}/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message,
+        previous_interaction_id: lastInteractionId,
+      }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data || !data.reply) throw new Error("Empty reply");
+    if (data.id) lastInteractionId = data.id;
+    return formatAiText(data.reply);
+  }
+
+  async function handleAsk(text, fromVoice = false) {
     const clean = text.trim();
-    if (!clean) return;
+    if (!clean || isSending) return;
     addMsg(clean, "user");
-    const reply = replyFor(clean);
-    addMsg(reply, "bot");
-    if (fromVoice || speakReplies) speakText(reply);
+
+    if (!WORKER_URL) {
+      const reply = replyFor(clean);
+      addMsg(reply, "bot");
+      if (fromVoice || speakReplies) speakText(reply);
+      return;
+    }
+
+    isSending = true;
+    const thinkingEl = addMsg("Thinking…", "bot");
+    let replyHtml = "";
+    try {
+      replyHtml = await askGemini(clean);
+    } catch {
+      replyHtml = replyFor(clean);
+    } finally {
+      isSending = false;
+    }
+    thinkingEl.innerHTML = replyHtml;
+    msgs.scrollTop = msgs.scrollHeight;
+    if (fromVoice || speakReplies) speakText(replyHtml);
   }
 
   if (SpeechRec && micBtn) {
@@ -150,6 +273,7 @@
       if (listening) {
         rec.stop();
       } else {
+        stopAudio();
         try {
           setListening(true);
           rec.start();
@@ -163,7 +287,7 @@
   toggleBtn.addEventListener("click", () => setOpen(panel.classList.contains("hidden")));
   closeBtn.addEventListener("click", () => {
     setOpen(false);
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    stopAudio();
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panel.classList.contains("hidden")) setOpen(false);
@@ -173,7 +297,8 @@
   });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    handleAsk(input.value);
+    const val = input.value;
     input.value = "";
+    handleAsk(val);
   });
 })();
