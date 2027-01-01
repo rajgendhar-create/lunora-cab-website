@@ -23,7 +23,7 @@
     "web3FormsEndpoint": "https://api.web3forms.com/submit",
     "web3FormsKey": "4adcb924-1e39-43f8-ac5b-cb2243faf90e",
     "attachCarEndpoint": "",
-    "geminiWorkerUrl": ""
+    "geminiWorkerUrl": "https://lunora-cab-website.rajgendhar.workers.dev"
   },
   "policies": {
     "extraKmRate": 12,

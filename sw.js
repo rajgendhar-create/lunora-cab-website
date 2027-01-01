@@ -1,4 +1,4 @@
-const CACHE_NAME = "lunora-cab-20270101r11";
+const CACHE_NAME = "lunora-cab-20270101r12";
 const PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -10,11 +10,11 @@ const PRECACHE_URLS = [
   "/attach-car.html",
   "/payment.html",
   "/contact.html",
-  "/css/bundle.min.css?v=20270101r11",
-  "/js/core.js?v=20270101r11",
-  "/js/fare.js?v=20270101r11",
-  "/js/forms.js?v=20270101r11",
-  "/js/assistant.js?v=20270101r11",
+  "/css/bundle.min.css?v=20270101r12",
+  "/js/core.js?v=20270101r12",
+  "/js/fare.js?v=20270101r12",
+  "/js/forms.js?v=20270101r12",
+  "/js/assistant.js?v=20270101r12",
   "/manifest.webmanifest",
   "/images/brand-emblem.png",
   "/images/icon-192.png",
