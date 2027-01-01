@@ -165,7 +165,8 @@ export default {
       return json({ error: "Origin not allowed" }, 403, cors);
     }
 
-    const chatModel = (env.CHAT_MODEL || "gemini-helium").trim();
+    const chatModel = (env.CHAT_MODEL || "gemini-3.5-flash-lite").trim();
+    const fallbackModels = ["gemini-3.1-flash-lite", "gemini-helium"].filter((m) => m !== chatModel);
     const ttsModel = (env.TTS_MODEL || "gemini-3.8-flash-lite-tts").trim();
     const ttsVoice = (env.TTS_VOICE || "Kore").trim();
 
@@ -199,33 +200,40 @@ export default {
       if (!message) return json({ error: "Message is required" }, 400, cors);
       if (message.length > 500) return json({ error: "Message too long (max 500 chars)" }, 400, cors);
 
-      const payload = {
-        model: chatModel,
-        system_instruction: SYSTEM_INSTRUCTION,
-        input: message,
-        generation_config: {
-          thinking_level: "low",
-          max_output_tokens: 1500,
-        },
-      };
-      if (body?.previous_interaction_id && typeof body.previous_interaction_id === "string") {
-        payload.previous_interaction_id = body.previous_interaction_id.slice(0, 128);
+      const candidates = [chatModel, ...fallbackModels];
+      let res = null;
+      let data = {};
+      let usedModel = chatModel;
+      for (const m of candidates) {
+        usedModel = m;
+        const genCfg = { max_output_tokens: 1000 };
+        if (m === "gemini-helium") genCfg.thinking_level = "low";
+        const payload = {
+          model: m,
+          system_instruction: SYSTEM_INSTRUCTION,
+          input: message,
+          generation_config: genCfg,
+        };
+        if (m === chatModel && body?.previous_interaction_id && typeof body.previous_interaction_id === "string") {
+          payload.previous_interaction_id = body.previous_interaction_id.slice(0, 128);
+        }
+        res = await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": env.GEMINI_API_KEY,
+          },
+          body: JSON.stringify(payload),
+        });
+        data = await res.json().catch(() => ({}));
+        if (res.ok) break;
+        if (res.status !== 503 && res.status !== 429 && res.status !== 404 && res.status !== 500) break;
       }
 
-      const res = await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": env.GEMINI_API_KEY,
-        },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
+      if (!res || !res.ok) {
         return json(
-          { error: data?.error?.message || `Gemini API HTTP ${res.status}` },
-          res.status >= 400 && res.status < 600 ? res.status : 502,
+          { error: data?.error?.message || `Gemini API HTTP ${res ? res.status : 502}` },
+          res && res.status >= 400 && res.status < 600 ? res.status : 502,
           cors
         );
       }
@@ -235,7 +243,7 @@ export default {
         return json({ error: "Empty model response" }, 502, cors);
       }
 
-      return json({ reply, id: data.id || null }, 200, cors);
+      return json({ reply, id: usedModel === chatModel ? (data.id || null) : null, model: usedModel }, 200, cors);
     }
 
     if (url.pathname === "/tts" && request.method === "POST") {
