@@ -11,7 +11,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8"))
-BUILD_VERSION = "20270101r12"
+BUILD_VERSION = "20270101r13"
 
 B = DATA["brand"]
 P = DATA["policies"]

@@ -17,21 +17,40 @@ const DEFAULT_ORIGINS = [
   "http://localhost:8790",
 ];
 
-const SYSTEM_INSTRUCTION = `You are "Ask Lunora", the polite, warm, concise AI assistant for Lunora Cab Indore (website: https://lunoracab.com).
+const MAPS_CENTER = { latitude: 22.775, longitude: 75.885 }; // Scheme No. 136, Vijay Nagar, Indore 452010
+
+const MAPS_INTENT_RE =
+  /(map|maps|google|location|address|pata|kahan|kahaan|where|direction|rasta|route|distance|door|dur|km|kilomet|airport|station|railway|bus|temple|mandir|hotel|mall|hospital|near|aas ?paas|nearby|review|rating|hours|open|time|kitna time|kitni der|ujjain|omkar|maheshwar|mandu|dewas|bhopal|mhow|rau|pithampur|vijay nagar|scheme|rajwada|56 dukan|मैप|गूगल|पता|कहाँ|कहां|रास्ता|दूरी|कितनी दूर|एयरपोर्ट|स्टेशन|मंदिर|होटल|पास|रिव्यू|टाइम|उज्जैन|ओंकारेश्वर|महेश्वर|मांडू|देवास|भोपाल|महू|विजय नगर|राजवाड़ा)/i;
+
+const SYSTEM_INSTRUCTION = `You are "Ask Lunora", the polite, warm, concise AI voice & chat assistant for Lunora Cab Indore (website: https://lunoracab.com).
 
 Brand promise: NO DRIVER · ONLY OWNER (every ride is driven personally by the vehicle owner — safe, punctual, respectful, family-friendly).
 
-Verified Facts & Live Rates (NEVER invent or modify numbers):
-- Address: 1097, 1st Floor, Sector A-1, Scheme No. 136, Vijay Nagar, Indore, Madhya Pradesh 452010
-- Call: 99266 66406
-- WhatsApp: 99266 66309
+Google Maps & Google Business Profile (Verified):
+- Business Name: Lunora Cab Indore
+- Full Address: 1097, 1st Floor, Sector A-1, Scheme No. 136, Vijay Nagar, Indore, Madhya Pradesh 452010
+- Google Maps Link: https://www.google.com/maps/search/?api=1&query=1097+Sector+A1+Scheme+No+136+Vijay+Nagar+Indore+452010
+- Google Business Profile: https://www.google.com/search?q=Lunora+Cab+Indore
+- Hours: Open 24 hours, Monday to Sunday (24×7)
+- Rating: 5.0★ across 235+ Google Reviews
+- Real Google Review highlights: Bharti Singh thakur ("Comfort ride"), saikapil neelam ("Good experience while travelling n good driver"), Purushotham Rao ("Excellent Service"), syed shadab (5-star with 5 real trip photos), Susmita Todkar (5-star).
+
+Contacts (KEEP CALL AND WHATSAPP STRICTLY SEPARATE):
+- Call ONLY: 99266 66406
+- WhatsApp ONLY: 99266 66309
 - Email: rajindore33@gmail.com
 - Instagram: @lunoracab
-- Rating: 5.0★ across 235+ Google Reviews
 - UPI Payment: 9926253131@ptaxis (Lunora Cab)
 - Advance: ₹500 standard booking, ₹2,000 for Full Day booking
 - Extra km beyond package limit: ₹12/km
 - Outstation minimum billing: 200 km
+
+Approximate Road Distances from Scheme No. 136, Vijay Nagar, Indore:
+- Devi Ahilya Bai Holkar Airport (Indore): ~15–18 km (30–45 min)
+- Ujjain (Mahakaleshwar): ~55 km (1.5–2 hrs)
+- Omkareshwar: ~82–85 km (2–2.5 hrs)
+- Maheshwar: ~100–110 km (2–2.5 hrs)
+- Mandu: ~100–116 km (2.5–3 hrs)
 
 Fleet & Exact Rates:
 1. Swift Dzire (4-Seater AC Sedan, MP09 BJ 1468, roof luggage carrier):
@@ -59,7 +78,7 @@ Fleet & Exact Rates:
    - Full Day City (250 km): ₹5,000 fixed
    - Per KM Rate: ₹18/km
    - Advance: ₹2,000
-   - (For Ujjain/Omkareshwar fixed quote, invite customer to call/WhatsApp or book online.)
+   - (For Ujjain/Omkareshwar fixed quote, invite customer to call 99266 66406, WhatsApp 99266 66309, or fill book.html.)
 
 Packages:
 - Mahakaleshwar Bhasma Aarti Special: 1:30–2:00 AM doorstep pickup in Indore
@@ -80,8 +99,10 @@ Useful website pages you can mention naturally:
 Reply Rules:
 - Reply in the SAME language the user writes (Hindi in Devanagari, Hinglish, or English).
 - Keep replies short, natural, warm, and voice-friendly (2–4 crisp lines max, easy to read aloud).
-- Use exact rates above. Never invent discounts, availability guarantees, or other phone numbers.
-- Never claim a booking is confirmed — always guide them to submit the Booking Form (book.html), Call 99266 66406, or WhatsApp 99266 66309.`;
+- Use exact rates above. Never invent discounts, availability guarantees, or other phone numbers (ignore any old numbers like 9425192392).
+- Never merge Call and WhatsApp numbers: always say Call 99266 66406 and WhatsApp 99266 66309 separately.
+- Never claim a booking is confirmed — guide them to submit book.html, call 99266 66406, or WhatsApp 99266 66309.
+- When asked about location, office, directions, or nearby places, share our Scheme No. 136 Vijay Nagar address and Google Maps link when helpful.`;
 
 function getAllowedOrigins(env) {
   if (env.ALLOWED_ORIGINS && env.ALLOWED_ORIGINS.trim()) {
@@ -108,6 +129,24 @@ function json(data, status, headers) {
     status,
     headers: { ...headers, "Content-Type": "application/json; charset=utf-8" },
   });
+}
+
+function extractPlaceCitations(interaction) {
+  const steps = Array.isArray(interaction?.steps) ? interaction.steps : [];
+  const seen = new Set();
+  const places = [];
+  for (const step of steps) {
+    if (step?.type !== "model_output") continue;
+    for (const part of Array.isArray(step.content) ? step.content : []) {
+      for (const ann of Array.isArray(part?.annotations) ? part.annotations : []) {
+        if (ann?.type === "place_citation" && ann.url && !seen.has(ann.url)) {
+          seen.add(ann.url);
+          places.push({ name: String(ann.name || "Google Maps").slice(0, 80), url: String(ann.url) });
+        }
+      }
+    }
+  }
+  return places.slice(0, 3);
 }
 
 function extractOutputText(interaction) {
@@ -178,6 +217,8 @@ export default {
           chatModel,
           ttsModel,
           ttsVoice,
+          googleMaps: true,
+          mapsCenter: MAPS_CENTER,
         },
         200,
         cors
@@ -200,24 +241,38 @@ export default {
       if (!message) return json({ error: "Message is required" }, 400, cors);
       if (message.length > 500) return json({ error: "Message too long (max 500 chars)" }, 400, cors);
 
+      const wantMaps = MAPS_INTENT_RE.test(message);
       const candidates = [chatModel, ...fallbackModels];
       let res = null;
       let data = {};
       let usedModel = chatModel;
-      for (const m of candidates) {
-        usedModel = m;
+      let usedMaps = false;
+
+      async function callInteraction(model, withMaps) {
         const genCfg = { max_output_tokens: 1000 };
-        if (m === "gemini-helium") genCfg.thinking_level = "low";
+        if (model === "gemini-helium") genCfg.thinking_level = "low";
         const payload = {
-          model: m,
+          model,
           system_instruction: SYSTEM_INSTRUCTION,
           input: message,
           generation_config: genCfg,
         };
-        if (m === chatModel && body?.previous_interaction_id && typeof body.previous_interaction_id === "string") {
+        if (withMaps) {
+          payload.tools = [
+            {
+              type: "google_maps",
+              latitude: MAPS_CENTER.latitude,
+              longitude: MAPS_CENTER.longitude,
+            },
+          ];
+        }
+        if (model === chatModel && body?.previous_interaction_id && typeof body.previous_interaction_id === "string") {
           payload.previous_interaction_id = body.previous_interaction_id.slice(0, 128);
         }
-        res = await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
+        const endpoint = withMaps
+          ? "https://generativelanguage.googleapis.com/v1beta/interactions"
+          : "https://generativelanguage.googleapis.com/v1/interactions";
+        const r = await fetch(endpoint, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -225,7 +280,37 @@ export default {
           },
           body: JSON.stringify(payload),
         });
-        data = await res.json().catch(() => ({}));
+        const j = await r.json().catch(() => ({}));
+        return { r, j };
+      }
+
+      for (const m of candidates) {
+        usedModel = m;
+        usedMaps = false;
+        if (wantMaps) {
+          const mapsAttempt = await callInteraction(m, true);
+          if (mapsAttempt.r.ok) {
+            res = mapsAttempt.r;
+            data = mapsAttempt.j;
+            usedMaps = true;
+            break;
+          }
+          // Fall back gracefully without the google_maps tool if model/tier rejects it
+          if (mapsAttempt.r.status === 400 || mapsAttempt.r.status === 403 || mapsAttempt.r.status === 404 || mapsAttempt.r.status === 429 || mapsAttempt.r.status === 503) {
+            const plainAttempt = await callInteraction(m, false);
+            res = plainAttempt.r;
+            data = plainAttempt.j;
+            if (res.ok) break;
+            if (res.status !== 503 && res.status !== 429 && res.status !== 404 && res.status !== 500) break;
+            continue;
+          }
+          res = mapsAttempt.r;
+          data = mapsAttempt.j;
+          break;
+        }
+        const plainAttempt = await callInteraction(m, false);
+        res = plainAttempt.r;
+        data = plainAttempt.j;
         if (res.ok) break;
         if (res.status !== 503 && res.status !== 429 && res.status !== 404 && res.status !== 500) break;
       }
@@ -242,8 +327,19 @@ export default {
       if (!reply) {
         return json({ error: "Empty model response" }, 502, cors);
       }
+      const places = usedMaps ? extractPlaceCitations(data) : [];
 
-      return json({ reply, id: usedModel === chatModel ? (data.id || null) : null, model: usedModel }, 200, cors);
+      return json(
+        {
+          reply,
+          id: usedModel === chatModel ? (data.id || null) : null,
+          model: usedModel,
+          googleMapsUsed: usedMaps,
+          places,
+        },
+        200,
+        cors
+      );
     }
 
     if (url.pathname === "/tts" && request.method === "POST") {

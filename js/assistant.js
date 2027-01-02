@@ -31,10 +31,18 @@
       .replace(/'/g, "&#39;");
   }
 
-  function formatAiText(raw) {
+  function formatAiText(raw, places) {
     // Safe HTML formatter for Gemini plain-text / light markdown replies (XSS-safe).
     let s = escapeHtml(raw);
     s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(
+      /(https:\/\/(?:www\.google\.com\/maps[^\s<)"']*|www\.google\.com\/search\?[^\s<)"']+|maps\.google\.com\/[^\s<)"']+|maps\.app\.goo\.gl\/[^\s<)"']+))/gi,
+      (u) => {
+        const clean = u.replace(/[.,;:]+$/, "");
+        const tail = u.slice(clean.length);
+        return `<a href="${clean}" target="_blank" rel="noopener noreferrer">Open on Google Maps</a>${tail}`;
+      }
+    );
     s = s.replace(
       /\b(book|fare|fleet|packages|reviews|attach-car|payment|contact)\.html\b/g,
       (_, p) => `<a href="${p}.html">${p}.html</a>`
@@ -47,6 +55,14 @@
       /\b99266\s?66406\b/g,
       `<a href="tel:${D.brand.callPhoneE164}">99266 66406</a>`
     );
+    if (Array.isArray(places) && places.length) {
+      const links = places
+        .filter((p) => p && typeof p.url === "string" && /^https:\/\/(www\.)?(google\.com|maps\.google\.com|maps\.app\.goo\.gl)\//i.test(p.url))
+        .map((p) => `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.name || "Google Maps")}</a>`);
+      if (links.length) {
+        s += `\n\n<small>Google Maps: ${links.join(" · ")}</small>`;
+      }
+    }
     return s;
   }
 
@@ -212,7 +228,7 @@
     const data = await res.json();
     if (!data || !data.reply) throw new Error("Empty reply");
     if (data.id) lastInteractionId = data.id;
-    return formatAiText(data.reply);
+    return formatAiText(data.reply, data.places);
   }
 
   async function handleAsk(text, fromVoice = false) {
